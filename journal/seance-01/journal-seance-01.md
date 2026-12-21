@@ -6,7 +6,7 @@
 | **Nom et prénom** |RANDRIANANDRIANINA Zo Heriniaina Antonio |
 | **Date** | 21/12/2026 |
 | **Durée réelle** | 1h |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/zoAntonio/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
 
@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | x | ☐ |
+| Formulaire HTML | ☐ | x | ☐ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | x | ☐ | ☐ |
+| Grille Bootstrap | ☐ | x | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | x | ☐ |
 
 ---
 
@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 28 min | 1 | Création de `liste.html` (en-tête, navigation, tableau des équipements, pied de page). Tentative de validation sur validator.w3.org | Oubli de la balise qui doit précéder les liens `a` (la navigation). Oubli de la déclaration de l'encodage UTF-8. Le validateur W3C est indisponible (erreur 503 Service Unavailable) | Consultation de l'IA |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : La balise `meta viewport` aide à adapter les pages à tous les modèles d'écran.
+> On sépare `thead` et `tbody` car `thead` contient l'en-tête du tableau et `tbody` son contenu. Cela permet de distinguer les sections du tableau.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
