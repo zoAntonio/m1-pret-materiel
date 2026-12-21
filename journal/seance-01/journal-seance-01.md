@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 28 min | 1 | Création de `liste.html` (en-tête, navigation, tableau des équipements, pied de page). Tentative de validation sur validator.w3.org | Oubli de la balise qui doit précéder les liens `a` (la navigation). Oubli de la déclaration de l'encodage UTF-8. Le validateur W3C est indisponible (erreur 503 Service Unavailable) | Consultation de l'IA |
-| | 2 | | | |
+| 5 min | 2 | Création de `formulaire.html`: copie de l'en-tête, de la navigation et du pied de page depuis `liste.html`, puis ajout du formulaire dans la balise `main` | `input` de type email: j'avais écrit `mail` au lieu de `email`, et la validation ne fonctionnait pas au test (faute de frappe ou vieille habitude) | Relecture de la section sur le type email grâce au test natif du navigateur, qui m'a montré le problème |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` sert à identifier l'`input`, pour le CSS, Bootstrap ou JavaScript plus tard. Il est normalement rattaché au `label` qui peut l'identifier.
+> `name` sert surtout à envoyer les données du formulaire: il permet de récupérer les informations côté serveur. Le `name` sera utilisé plus tard dans PHP pour transmettre les données.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -62,13 +63,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 1 (HTML), `liste.html`
+- **Essai seul avant le prompt** (durée, résultat) : 12 minutes. J'ai seulement mis « UTF » pour l'encodage, et rien pour la balise de navigation.
+- **Prompt envoyé** : « Expliquer une balise, une erreur, un attribut. Explique-moi, quelle est donc la balise `nav` et `<meta charset="UTF-8">` ? » (je ne savais pas quoi mettre pour ces deux éléments)
+- **Réponse retenue** (résumé) : `nav` est la balise qui regroupe les liens de navigation. `<meta charset="UTF-8">` déclare l'encodage des caractères de la page (UTF-8, encodage universel, pour afficher correctement les accents).
+- **Réponse rejetée ou modifiée**, avec la raison : rien.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : le validateur W3C était en panne (503), donc je me suis rabattu sur l'IA. Pas d'autre vérification pour l'instant.
+- **Apprentissage** (une phrase, avec vos mots) : toujours mettre les balises `meta` dans le `head`, avant le `body`. `charset` sert à l'encodage universel.
 
 ### Échange n° 2
 
