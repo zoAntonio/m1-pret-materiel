@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 36 min | 3 | Recherche dans la documentation Bootstrap, guidée par l'IA. Utilisation des classes et des `div` trouvés dans la doc. Choix de ceux qui correspondaient le mieux à la description du cahier des charges. Vérification des changements directement dans le navigateur | La partie avec la double colonne du formulaire, qui m'a fait le plus peiner | J'ai demandé à l'IA dans quelle partie de la doc trouver les colonnes: elle m'a indiqué la section « Grid ». J'y ai tout de suite vu les changements à faire |
 | 15 min | 4 | Dans `liste.html` et `formulaire.html`: ajout de la marque `navbar-brand` et du bouton `navbar-toggler` (avant, le menu ne pouvait pas s'ouvrir sur mobile). Seuil de repli modifié: `navbar-expand-lg` est devenu `navbar-expand-md` | La recherche de la bonne classe: je ne connaissais pas les largeurs de référence 360 px, 768 px et 1280 px, donc je ne savais pas quoi chercher | J'ai demandé à l'IA de résoudre le problème et de m'expliquer pourquoi elle avait utilisé ces classes |
 | 15 min | 5 | Création de `detail.html`: copie de l'en-tête et du pied de page des autres pages, ajout du `main` seulement dans cette page. Création de la carte (card) après avoir consulté Components > Card dans la doc Bootstrap, grâce à un indice de l'IA | La colonne: le texte collait au titre de la carte (`card-title`) | Recherche dans la doc: j'ai vu que `text-end` et `text-center` existaient et j'ai corrigé facilement |
-| | 6 | | | |
+| 25 min | 6 | Défi A (thème sombre): recherche du mode sombre dans la doc Bootstrap, copie de ce qu'il fallait. Script JavaScript de bascule demandé à l'IA | Je ne savais pas écrire le script JavaScript | J'ai demandé à l'IA, qui m'a expliqué comment devrait fonctionner la petite page |
 
 ### Questions posées par le TP
 
@@ -115,10 +115,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A (thème sombre)
+- **Démarche suivie** : chercher d'abord dans la documentation, puis mettre en place les composants à utiliser. Script de bascule demandé à l'IA; j'ai rejeté les importations inutiles et gardé la version la plus simple possible.
+- **Résultat** (captures dans `journal/seance-01/captures/`) : le bouton « Changer le thème » bascule le thème sur la page liste. Le thème ne bascule pas encore sur toutes les pages.
+- **Limites constatées** : le script est dans `liste.html` seulement. Il faudrait le mettre dans un fichier séparé que toutes les pages chargent.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -135,27 +135,27 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> `header` pour les en-têtes, `nav` pour la navigation, `footer` pour les pieds de page, `main` pour le contenu de la page, `table` pour les tableaux.
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> Parce que lorsqu'on clique sur le `label`, on est tout de suite réorienté dans l'`input`.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> Je ne sais pas.
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> `container-fluid` met le contenu en ordre en bas et non linéaire.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> `style.css`, car Bootstrap privilégie les spécificités dans les CSS avant de chercher dans le sien.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Un framework CSS permet de mieux gérer des CSS spéciales, compilées pour chaque type d'écran, ce qui est très utile pour l'expérience utilisateur. Le moindre changement d'une variable peut engendrer plusieurs changements, ce qui fait sa force et aussi sa faiblesse. La compilation prend un peu plus de temps, et les noms des classes aussi.
 
 ---
 
