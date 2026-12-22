@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 28 min | 1 | Création de `liste.html` (en-tête, navigation, tableau des équipements, pied de page). Tentative de validation sur validator.w3.org | Oubli de la balise qui doit précéder les liens `a` (la navigation). Oubli de la déclaration de l'encodage UTF-8. Le validateur W3C est indisponible (erreur 503 Service Unavailable) | Consultation de l'IA |
 | 5 min | 2 | Création de `formulaire.html`: copie de l'en-tête, de la navigation et du pied de page depuis `liste.html`, puis ajout du formulaire dans la balise `main` | `input` de type email: j'avais écrit `mail` au lieu de `email`, et la validation ne fonctionnait pas au test (faute de frappe ou vieille habitude) | Relecture de la section sur le type email grâce au test natif du navigateur, qui m'a montré le problème |
-| | 3 | | | |
+| 36 min | 3 | Recherche dans la documentation Bootstrap, guidée par l'IA. Utilisation des classes et des `div` trouvés dans la doc. Choix de ceux qui correspondaient le mieux à la description du cahier des charges. Vérification des changements directement dans le navigateur | La partie avec la double colonne du formulaire, qui m'a fait le plus peiner | J'ai demandé à l'IA dans quelle partie de la doc trouver les colonnes: elle m'a indiqué la section « Grid ». J'y ai tout de suite vu les changements à faire |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -73,13 +73,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 3 (Bootstrap), niveau 2 semi-guidé. IA utilisée: Claude
+- **Essai seul avant le prompt** : 17 minutes. Résultat catastrophique: presque rien n'avait changé.
+- **Prompt envoyé** : « On passe en mode semi-guidé pour la partie 3: relire votre code, proposer des pistes, expliquer la documentation. » Puis j'ai demandé dans quelle partie de la doc Bootstrap trouver les colonnes.
+- **Réponse retenue** : la section « Grid » de la doc pour les colonnes. J'ai retenu `text-center`, l'importance de la classe `container`, les différentes classes pour les tableaux, et les classes de boutons (`primary`, `danger`...).
+- **Réponse rejetée ou modifiée** : rien.
+- **Vérification effectuée** : je regarde l'effet voulu dans la doc Bootstrap, puis j'ajoute la classe dans mon fichier et je vérifie dans le navigateur. Seules les classes que j'ai testées sont vérifiées; les autres ne l'ont pas été.
+- **Apprentissage** : il est important d'utiliser la classe `container` dans la balise `main`, car elle permet de bien encadrer le contenu de la page. Utiliser `row` et les classes `col` pour la grille est primordial pour faire des colonnes.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -89,7 +89,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Des classes Bootstrap prises dans la documentation n'avaient pas le même effet dans le navigateur | J'avais utilisé la documentation de la version 6 de Bootstrap, alors que le projet charge la version 5.3 (Bootstrap 5.3.3 via CDN) | J'ai relu le fichier `.md` du TP, vu que la version demandée était la 5.3, et repris les classes dans la documentation de la 5.3 | À compléter |
 
 ---
 
