@@ -35,7 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 28 min | 1 | Création de `liste.html` (en-tête, navigation, tableau des équipements, pied de page). Tentative de validation sur validator.w3.org | Oubli de la balise qui doit précéder les liens `a` (la navigation). Oubli de la déclaration de l'encodage UTF-8. Le validateur W3C est indisponible (erreur 503 Service Unavailable) | Consultation de l'IA |
 | 5 min | 2 | Création de `formulaire.html`: copie de l'en-tête, de la navigation et du pied de page depuis `liste.html`, puis ajout du formulaire dans la balise `main` | `input` de type email: j'avais écrit `mail` au lieu de `email`, et la validation ne fonctionnait pas au test (faute de frappe ou vieille habitude) | Relecture de la section sur le type email grâce au test natif du navigateur, qui m'a montré le problème |
 | 36 min | 3 | Recherche dans la documentation Bootstrap, guidée par l'IA. Utilisation des classes et des `div` trouvés dans la doc. Choix de ceux qui correspondaient le mieux à la description du cahier des charges. Vérification des changements directement dans le navigateur | La partie avec la double colonne du formulaire, qui m'a fait le plus peiner | J'ai demandé à l'IA dans quelle partie de la doc trouver les colonnes: elle m'a indiqué la section « Grid ». J'y ai tout de suite vu les changements à faire |
-| | 4 | | | |
+| 15 min | 4 | Dans `liste.html` et `formulaire.html`: ajout de la marque `navbar-brand` et du bouton `navbar-toggler` (avant, le menu ne pouvait pas s'ouvrir sur mobile). Seuil de repli modifié: `navbar-expand-lg` est devenu `navbar-expand-md` | La recherche de la bonne classe: je ne connaissais pas les largeurs de référence 360 px, 768 px et 1280 px, donc je ne savais pas quoi chercher | J'ai demandé à l'IA de résoudre le problème et de m'expliquer pourquoi elle avait utilisé ces classes |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -53,7 +53,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie sous 768 px, car la classe a été changée en `navbar-expand-md` et non `navbar-expand-lg`.
 
 ---
 
