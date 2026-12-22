@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | x | ☐ |
+| Connexion et requêtes avec PDO | x | ☐ | ☐ | ☐ |
+| Requêtes préparées | ☐ | x | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | x |
+| Échappement et failles XSS | x | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| 18:08 à 18:47 | 1 | J'ai lu les instructions, la démarche et le guide de l'IA, ainsi que la documentation de la préparation PHP, pour avoir des indices sur quoi compléter. J'ai rempli `schema.sql`, `db.php` et `init.php`, puis lancé `php init.php`. | Le driver: je l'écrivais comme un DSN avec host et nom de base. Le fetch: `COUNT(*)` ne donnait pas la bonne valeur, il renvoyait un tableau. | Pour le driver, j'ai consulté le modèle du TP pour savoir quel type de driver utiliser. Pour le fetch, j'ai demandé à l'IA de m'aider à comprendre ce qui était renvoyé et quelle solution choisir. |
+| 12 min (durée) | 2 | J'ai complété `liste.php`: `query` pour récupérer les équipements, `fetchAll` pour avoir toutes les lignes, `foreach` pour lire les résultats du tableau, et `e()` pour afficher les valeurs. | `fetch()` ne renvoyait qu'une seule ligne, donc le `foreach` ne lisait pas le bon tableau et des erreurs apparaissaient. | J'ai collé les erreurs à l'IA, qui m'a indiqué la ligne fautive et la cause. J'ai ensuite corrigé en utilisant `fetchAll()`. |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -43,11 +43,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : Le premier lancement initialise et crée le fichier sqlite s'il n'existe pas. Le second ne crée plus le fichier: il supprime les tables déjà présentes (les tables existent déjà, donc elles sont détruites) puis les réécrit, ce qui réinitialise les données. `PDO::ERRMODE_EXCEPTION` joue le rôle de celui qui capture les erreurs et donne l'information de ce qui ne fonctionne pas correctement. Il aide beaucoup à identifier les erreurs. On ne versionne pas le fichier sqlite parce que c'est une base de données: on doit simplement la lire et l'écrire via le programme, et pas la versionner comme un fichier normal.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Il n'y a pas de différence: `<?= ?>` n'est qu'une écriture raccourcie de `echo`; comme ça, pas de guillemets et pas de concaténation.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -102,23 +102,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 1, niveau 1 (guidé)
+- **Essai seul avant le prompt** (durée, résultat) : 17 min. J'ai lu les instructions, la démarche et la documentation de la préparation PHP pour avoir des indices.
+- **Prompt envoyé** : « J'ai rempli le schema.sql, mais pour db.php je ne sais pas quoi mettre. » Puis la même démarche pour `init.php`, et les messages d'erreur collés au fur et à mesure.
+- **Réponse retenue** (résumé) : le DSN SQLite contient seulement le nom du driver, `:` et le fichier (pas de host ni de nom de base, contrairement à MySQL); `FETCH_ASSOC` donne les lignes avec les noms de colonnes; `ERRMODE_EXCEPTION` signale les erreurs; `exec` pour écrire, `query` pour lire; une méthode de lecture qui renvoie directement une valeur pour `COUNT(*)`.
+- **Réponse rejetée ou modifiée**, avec la raison : (non précisé)
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : exécution de `php init.php` et lecture des messages d'erreur; relecture du modèle du TP.
+- **Apprentissage** (une phrase, avec vos mots) : il y a `FETCH_ASSOC` pour récupérer les données (forme des lignes lues); `ERRMODE_EXCEPTION` prend en compte les problèmes de la connexion avant de poursuivre; pour le driver de SQLite, on ne met ni host ni nom de base, contrairement aux DSN d'autres bases.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : partie 2, niveau 1 (guidé)
+- **Essai seul avant le prompt** : 11 min.
+- **Prompt envoyé** : les messages d'erreur de `liste.php` collés tels quels (« Trying to access array offset on value of type int », « Cannot access offset of type string on string »).
+- **Réponse retenue** : la ligne fautive est la ligne 5, `fetch()` ne lit qu'une ligne alors que le `foreach` attend toutes les lignes; il faut une autre méthode de l'objet résultat qui les renvoie toutes.
+- **Réponse rejetée ou modifiée** : aucune.
+- **Vérification effectuée** : correction en `fetchAll()`, puis relecture du code.
+- **Apprentissage** : `fetch()` lit une seule ligne, `fetchAll()` lit toutes les lignes; sur un tableau d'une seule ligne, le `foreach` parcourt les colonnes et non les lignes.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -130,7 +130,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `PDOException: SQLSTATE[HY000] [14] unable to open database file` (`inc/db.php`, ligne 6) | J'avais mis dans le DSN des morceaux de syntaxe MySQL (`host=localhost;dbname=...`), puis un bout de chemin (`/../schema.sql`) collé devant `DB_FILE`. SQLite a reçu un chemin de fichier qui n'existe pas. | J'ai retiré ce qui était en trop: le DSN ne contient que le nom du driver, `:`, puis `DB_FILE`. | Pour SQLite, la base est un fichier: pas de host ni de nom de base. Partir du modèle du TP. |
+| `PDOException: could not find driver` (`inc/db.php`, ligne 6) | J'avais écrit `pdo_sqlite` (nom de l'extension) au lieu du nom du driver dans le DSN. | J'ai corrigé le nom du driver. | Le nom du driver dans un DSN est sans préfixe `pdo_`; vérifier avec le modèle du TP. |
+| `Error: Undefined constant PDO::ERRORMODE_EXCEPTION` (`inc/db.php`, ligne 7) | Faute d'orthographe dans le nom de la constante. | J'ai corrigé en `PDO::ERRMODE_EXCEPTION`. | Recopier le nom de la constante depuis la documentation PHP plutôt que de l'écrire de mémoire. |
+| `Warning: Array to string conversion` (`init.php`, ligne 12), puis « Base créée : Array équipements » | La méthode de lecture renvoyait la ligne entière sous forme de tableau, alors qu'on attendait un nombre. | J'ai utilisé la méthode qui renvoie directement une valeur (la première colonne de la première ligne). | Se demander ce que renvoie la méthode (tableau ou valeur) avant de l'afficher; au besoin, regarder avec `var_dump`. |
+| `Warning: Trying to access array offset on value of type int` (`liste.php`, lignes 56, 57, 58), puis `Fatal error: Uncaught TypeError: Cannot access offset of type string on string` (`liste.php`, ligne 56) | `fetch()` ne renvoyait qu'une seule ligne, donc le `foreach` parcourait ses colonnes: `$eq` valait un entier puis une chaîne, pas une ligne. | J'ai remplacé `fetch()` par `fetchAll()` à la ligne 5. | Se demander combien de lignes la méthode renvoie (une ou toutes) avant de la parcourir avec un `foreach`. |
 
 ---
 
