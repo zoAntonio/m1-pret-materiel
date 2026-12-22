@@ -81,6 +81,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : je regarde l'effet voulu dans la doc Bootstrap, puis j'ajoute la classe dans mon fichier et je vérifie dans le navigateur. Seules les classes que j'ai testées sont vérifiées; les autres ne l'ont pas été.
 - **Apprentissage** : il est important d'utiliser la classe `container` dans la balise `main`, car elle permet de bien encadrer le contenu de la page. Utiliser `row` et les classes `col` pour la grille est primordial pour faire des colonnes.
 
+### Échange n° 3
+
+- **Partie / niveau** : Partie 4 (navigation Bootstrap), niveau 2 semi-guidé. IA utilisée: Claude
+- **Essai seul avant le prompt** : 5 minutes (moins que les 10 minutes demandées). Je bloquais sur les tailles d'écran.
+- **Prompt envoyé** : « Corrige-moi et rajoute-moi les classes manquantes qui ne correspondent pas à notre cahier des charges. Et explique-moi pourquoi on choisit ces classes et leur utilité. »
+- **Réponse retenue** : on utilise `navbar-expand-md` et non `navbar-expand-lg` pour que la navigation se replie sous 768 px. Ajout de `navbar-brand` et de `navbar-toggler`.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : il faut ajouter d'autres classes pour tous les types d'écran, car une seule classe générale ne peut pas tout changer. La connaissance des classes d'espacement comme `mb` et des points de rupture comme `md` est donc primordiale.
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
