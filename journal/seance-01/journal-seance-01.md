@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 5 min | 2 | Création de `formulaire.html`: copie de l'en-tête, de la navigation et du pied de page depuis `liste.html`, puis ajout du formulaire dans la balise `main` | `input` de type email: j'avais écrit `mail` au lieu de `email`, et la validation ne fonctionnait pas au test (faute de frappe ou vieille habitude) | Relecture de la section sur le type email grâce au test natif du navigateur, qui m'a montré le problème |
 | 36 min | 3 | Recherche dans la documentation Bootstrap, guidée par l'IA. Utilisation des classes et des `div` trouvés dans la doc. Choix de ceux qui correspondaient le mieux à la description du cahier des charges. Vérification des changements directement dans le navigateur | La partie avec la double colonne du formulaire, qui m'a fait le plus peiner | J'ai demandé à l'IA dans quelle partie de la doc trouver les colonnes: elle m'a indiqué la section « Grid ». J'y ai tout de suite vu les changements à faire |
 | 15 min | 4 | Dans `liste.html` et `formulaire.html`: ajout de la marque `navbar-brand` et du bouton `navbar-toggler` (avant, le menu ne pouvait pas s'ouvrir sur mobile). Seuil de repli modifié: `navbar-expand-lg` est devenu `navbar-expand-md` | La recherche de la bonne classe: je ne connaissais pas les largeurs de référence 360 px, 768 px et 1280 px, donc je ne savais pas quoi chercher | J'ai demandé à l'IA de résoudre le problème et de m'expliquer pourquoi elle avait utilisé ces classes |
-| | 5 | | | |
+| 15 min | 5 | Création de `detail.html`: copie de l'en-tête et du pied de page des autres pages, ajout du `main` seulement dans cette page. Création de la carte (card) après avoir consulté Components > Card dans la doc Bootstrap, grâce à un indice de l'IA | La colonne: le texte collait au titre de la carte (`card-title`) | Recherche dans la doc: j'ai vu que `text-end` et `text-center` existaient et j'ai corrigé facilement |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -90,6 +90,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** : il faut ajouter d'autres classes pour tous les types d'écran, car une seule classe générale ne peut pas tout changer. La connaissance des classes d'espacement comme `mb` et des points de rupture comme `md` est donc primordiale.
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 5 (page détail, carte Bootstrap), niveau 2 semi-guidé. IA utilisée: Claude
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : j'ai demandé à l'IA de me dire quoi regarder dans la doc pour créer la carte.
+- **Réponse retenue** : un indice d'orientation: lister les blocs de la maquette de haut en bas avec la balise sémantique qui convient, puis identifier le composant Bootstrap qui correspond au cadre (VP-001, pastille, salle, bouton): getbootstrap.com > Components > Card.
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
