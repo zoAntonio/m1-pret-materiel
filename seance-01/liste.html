@@ -26,35 +26,40 @@
   </header>
 
   <main>
-    <h2>Équipements</h2>
-    <table class="table table-hover">
-      <thead>
-        <tr>
-          <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>VP-001</td><td>Vidéoprojecteur</td><td>Disponible</td>
-            <td>
-                <button type="button" class="btn-subtle theme-primary" href="detail.html">Voir</button>
-            </td>
-        </tr>
-        <tr>
-          <td>PC-001</td><td>Ordinateur portable</td><td>En panne</td>
-          <td><a href="detail.html">Voir</a></td>
-        </tr>
-        <tr>
-          <td>RT-001</td><td>Routeur Wi-Fi</td><td>Prêté</td>
-          <td><a href="detail.html">Voir</a></td>
-        </tr>
-        <tr>
-          <td>DD-001</td><td>Disque dur externe</td><td>Disponible</td>
-          <td><a href="detail.html">Voir</a></td>
-        </tr>
-        <!-- à ajouter : 3 autres équipements -->
-      </tbody>
-    </table>
+    <div class="container">
+        <h2>Équipements</h2>
+            <table class="table table-hover">
+            <thead>
+                <tr>
+                <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge bg-success">Disponible</span></td>
+                    <td>
+                        <a href="detail.html" class="btn btn-primary">Voir</a>
+                    </td>
+                </tr>
+                <tr>
+                <td>PC-001</td><td>Ordinateur portable</td><td><span class="badge bg-danger">En panne</span></td>
+                <td><a href="detail.html" class="btn btn-primary">Voir</a></td>
+                </tr>
+                <tr>
+                <td>RT-001</td><td>Routeur Wi-Fi</td><td><span class="badge bg-warning">Prêté</span></td>
+                <td><a href="detail.html" class="btn btn-primary">Voir</a></td>
+                </tr>
+                <tr>
+                <td>DD-001</td><td>Disque dur externe</td><td><span class="badge bg-success">Disponible</span></td>
+                <td>
+                    <a href="detail.html" class="btn btn-primary">Voir</a></td>
+                </tr>
+                <!-- à ajouter : 3 autres équipements -->
+            </tbody>
+            </table>
+
+    </div>
+    
   </main>
 
   <footer>
