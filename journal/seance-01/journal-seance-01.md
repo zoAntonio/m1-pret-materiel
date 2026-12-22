@@ -101,6 +101,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** :
 
+### Échange n° 5
+
+- **Partie / niveau** : Partie 6, défi A (thème sombre), niveau 3. IA utilisée: Claude
+- **Essai seul avant le prompt** : 17 minutes.
+- **Prompt envoyé** : « Avec un bouton de bascule en JavaScript (une dizaine de lignes). Donne-moi ce script. »
+- **Réponse retenue** : un script d'une dizaine de lignes: il lit le thème enregistré dans `localStorage` (par défaut `light`), l'applique avec `data-bs-theme` sur l'élément racine, puis inverse `dark` et `light` au clic sur le bouton `theme-toggle` en enregistrant le choix. Il était proposé dans un fichier `js/theme.js`.
+- **Réponse rejetée ou modifiée** : j'ai rejeté les importations inutiles et gardé la version la plus simple possible. J'ai laissé le script dans `liste.html` au lieu d'utiliser un fichier séparé.
+- **Vérification effectuée** : test dans le navigateur: le bouton fonctionne sur la page liste.
+- **Apprentissage** :
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -167,21 +177,21 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : les classes Bootstrap.
+- **Une notion encore floue** : l'utilisation de `sm`, `md` et `lg` selon les largeurs en px.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : le JavaScript du mode sombre dans `liste.html` (lignes 78 à 89).
+- **Part du travail assistée par l'IA** (estimation en %) : 45 %
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | x | ☐ |
+| Formulaire HTML | ☐ | ☐ | x | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | x | ☐ | ☐ |
+| Grille Bootstrap | ☐ | x | ☐ | ☐ |
+| Tests responsive | ☐ | x | ☐ | ☐ |
 
 ---
 
