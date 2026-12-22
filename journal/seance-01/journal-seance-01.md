@@ -144,10 +144,14 @@ Pour le défi C (Tailwind), complétez la comparaison :
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
 > Je ne sais pas.
+>
+> *Correction après relecture avec l'IA :* la règle `col-md` s'applique à partir de 768 px. Donc `col-md-6` veut dire que la colonne occupe 6/12 de la ligne.
 
 **4. Différence entre `container` et `container-fluid`**
 
 > `container-fluid` met le contenu en ordre en bas et non linéaire.
+>
+> *Correction après relecture avec l'IA :* `container` a une largeur maximale et un contenu centré. `container-fluid` occupe 100 % de la largeur.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
@@ -156,6 +160,8 @@ Pour le défi C (Tailwind), complétez la comparaison :
 **6. Intérêt et coût d'un framework CSS**
 
 > Un framework CSS permet de mieux gérer des CSS spéciales, compilées pour chaque type d'écran, ce qui est très utile pour l'expérience utilisateur. Le moindre changement d'une variable peut engendrer plusieurs changements, ce qui fait sa force et aussi sa faiblesse. La compilation prend un peu plus de temps, et les noms des classes aussi.
+>
+> *Correction après relecture avec l'IA :* intérêt: gain de temps. Coût: poids du fichier lourd, personnalisation parfois difficile.
 
 ---
 
