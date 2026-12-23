@@ -120,6 +120,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : correction en `fetchAll()`, puis relecture du code.
 - **Apprentissage** : `fetch()` lit une seule ligne, `fetchAll()` lit toutes les lignes; sur un tableau d'une seule ligne, le `foreach` parcourt les colonnes et non les lignes.
 
+### Échange n° 3
+
+- **Partie / niveau** : partie 3, niveau 2 (semi-guidé). Réponse directe demandée, sans passer par les méthodes: j'ai demandé à l'IA d'écrire `formulaire.php` en entier parce que mon temps était écoulé.
+- **Essai seul avant le prompt** : 10 minutes puis plusieurs allers-retours d'indices (squelette POST, tableau d'erreurs, validations, transaction). Mon dernier code avait encore des erreurs (colonnes inexistantes dans le `INSERT`, requête de disponibilité mal écrite).
+- **Prompt envoyé** : « Cette fois mon temps est écoulé, il faut que tu remplisses toutes les conditions de cette partie. Fais-le et explique-moi ensuite ce que tu as fait. Fais aussi les tests et dis-moi les résultats. »
+- **Réponse retenue** : `formulaire.php` complet réécrit par l'IA, tests faits par l'IA avec `curl` (à refaire moi-même dans le navigateur).
+- **Réponse rejetée ou modifiée** : (à compléter)
+- **Vérification effectuée** : (à compléter, tests dans le navigateur)
+- **Apprentissage** : (à compléter avec mes mots)
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
