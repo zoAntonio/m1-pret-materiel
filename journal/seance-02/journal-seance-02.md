@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12 min (durée) | 2 | J'ai complété `liste.php`: `query` pour récupérer les équipements, `fetchAll` pour avoir toutes les lignes, `foreach` pour lire les résultats du tableau, et `e()` pour afficher les valeurs. | `fetch()` ne renvoyait qu'une seule ligne, donc le `foreach` ne lisait pas le bon tableau et des erreurs apparaissaient. | J'ai collé les erreurs à l'IA, qui m'a indiqué la ligne fautive et la cause. J'ai ensuite corrigé en utilisant `fetchAll()`. |
 | 50 min (durée) | 3 | J'ai commencé `formulaire.php` moi-même, avec les indices de l'IA: test de la méthode POST (`$_SERVER['REQUEST_METHOD']`), tableau `$erreurs`, lecture des champs avec `trim()` et `?? ''`, validation du nom, de l'e-mail (`filter_var`) et des dates, puis une première version de la transaction et de la redirection. Mon temps étant écoulé, l'IA a écrit la version complète: validations séparées, vérification de la disponibilité par requête préparée, transaction (prêt + état « Prêté »), redirection vers `liste.php`, affichage des erreurs, valeurs conservées avec `e()`, présélection `?equipement=N`. | Confusion entre `query()` et `prepare()` + `execute()` (méthode de lecture chaînée au mauvais endroit); noms de colonnes de `prets` devinés au lieu de lire `schema.sql` (`nom`, `designation` n'existent pas); casse de `'Disponible'` dans le `WHERE`. | J'ai relu `schema.sql` pour les colonnes, puis j'ai demandé à l'IA de faire la version complète. Elle a aussi testé avec `curl`; je dois refaire les tests dans le navigateur. |
 | 20 min (durée) | 4 | J'ai écrit `detail.php` moi-même en m'inspirant des codes précédents. Quand des erreurs apparaissaient, j'ai demandé à l'IA (Claude) de m'expliquer le problème. | Les différences entre `query()` et `prepare()`, et les types de retour des méthodes, que je ne connaissais pas. | J'ai compris les erreurs avec l'explication de l'IA et corrigé requête par requête. À la fin, la correction du bouton a été faite directement par l'IA. |
-| | 5 | | | |
+| 15 min (durée) | 5 | J'ai copié l'en-tête et les dépendances du pied de page depuis le HTML des pages vers `inc/header.php` et `inc/footer.php`, puis je les ai inclus petit à petit dans chaque page. Le titre est défini dans chaque page; l'`include` lit simplement la variable. | L'insertion des `include`: la variable du titre n'arrivait pas dans le fichier inclus. | Pour transmettre la variable à la page incluse, il faut la déclarer avant l'`include`: j'ai déplacé la déclaration au-dessus. |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : Les lignes identiques étaient l'en-tête, le HTML des dépendances (les feuilles de style, etc.) et le pied de page (nombre exact de lignes non précisé). `include` peut reprendre les variables de la page qui l'inclut: il permet donc d'être lu à l'endroit de cette page. `require` est comme une boîte à outils: la page ne s'affiche pas là, mais on peut utiliser les fonctions qui s'y trouvent. Dans le partage de variables entre fichiers, il y a plusieurs choses fragiles, par exemple la possibilité d'injection malveillante.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -139,6 +139,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : (à compléter)
 - **Vérification effectuée** : navigateur (j'ai testé la redirection après un prêt, qui fonctionne parce que j'ai modifié celle du formulaire); l'IA a aussi testé avec `curl` (`?id=999` et `?id=abc` donnent 404, équipement prêté sans bouton, « en cours » pour un prêt non rendu).
 - **Apprentissage** : je commence à savoir quoi utiliser pour les requêtes et les méthodes de base. Certaines fonctions demandent quand même de consulter l'IA pour comprendre les erreurs et les problèmes du code.
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 5, niveau 2 (semi-guidé).
+- **Essai seul avant le prompt** : (non précisé)
+- **Prompt envoyé** : « Comment je peux faire pour les titres ? » puis « Comment je passe la variable ».
+- **Réponse retenue** : pour transmettre la variable à la page incluse, il faut la déclarer bien avant l'`include`.
+- **Réponse rejetée ou modifiée** : (non précisé)
+- **Vérification effectuée** : navigateur.
+- **Apprentissage** : la variable doit être déclarée avant l'`include` pour que le fichier inclus puisse la lire.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
