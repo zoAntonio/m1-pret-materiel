@@ -31,10 +31,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 18:08 à 18:47 | 1 | J'ai lu les instructions, la démarche et le guide de l'IA, ainsi que la documentation de la préparation PHP, pour avoir des indices sur quoi compléter. J'ai rempli `schema.sql`, `db.php` et `init.php`, puis lancé `php init.php`. | Le driver: je l'écrivais comme un DSN avec host et nom de base. Le fetch: `COUNT(*)` ne donnait pas la bonne valeur, il renvoyait un tableau. | Pour le driver, j'ai consulté le modèle du TP pour savoir quel type de driver utiliser. Pour le fetch, j'ai demandé à l'IA de m'aider à comprendre ce qui était renvoyé et quelle solution choisir. |
+| 39 min (durée) | 1 | J'ai lu les instructions, la démarche et le guide de l'IA, ainsi que la documentation de la préparation PHP, pour avoir des indices sur quoi compléter. J'ai rempli `schema.sql`, `db.php` et `init.php`, puis lancé `php init.php`. | Le driver: je l'écrivais comme un DSN avec host et nom de base. Le fetch: `COUNT(*)` ne donnait pas la bonne valeur, il renvoyait un tableau. | Pour le driver, j'ai consulté le modèle du TP pour savoir quel type de driver utiliser. Pour le fetch, j'ai demandé à l'IA de m'aider à comprendre ce qui était renvoyé et quelle solution choisir. |
 | 12 min (durée) | 2 | J'ai complété `liste.php`: `query` pour récupérer les équipements, `fetchAll` pour avoir toutes les lignes, `foreach` pour lire les résultats du tableau, et `e()` pour afficher les valeurs. | `fetch()` ne renvoyait qu'une seule ligne, donc le `foreach` ne lisait pas le bon tableau et des erreurs apparaissaient. | J'ai collé les erreurs à l'IA, qui m'a indiqué la ligne fautive et la cause. J'ai ensuite corrigé en utilisant `fetchAll()`. |
-| | 3 | | | |
-| | 4 | | | |
+| 50 min (durée) | 3 | J'ai commencé `formulaire.php` moi-même, avec les indices de l'IA: test de la méthode POST (`$_SERVER['REQUEST_METHOD']`), tableau `$erreurs`, lecture des champs avec `trim()` et `?? ''`, validation du nom, de l'e-mail (`filter_var`) et des dates, puis une première version de la transaction et de la redirection. Mon temps étant écoulé, l'IA a écrit la version complète: validations séparées, vérification de la disponibilité par requête préparée, transaction (prêt + état « Prêté »), redirection vers `liste.php`, affichage des erreurs, valeurs conservées avec `e()`, présélection `?equipement=N`. | Confusion entre `query()` et `prepare()` + `execute()` (méthode de lecture chaînée au mauvais endroit); noms de colonnes de `prets` devinés au lieu de lire `schema.sql` (`nom`, `designation` n'existent pas); casse de `'Disponible'` dans le `WHERE`. | J'ai relu `schema.sql` pour les colonnes, puis j'ai demandé à l'IA de faire la version complète. Elle a aussi testé avec `curl`; je dois refaire les tests dans le navigateur. |
+| 20 min (durée) | 4 | J'ai écrit `detail.php` moi-même en m'inspirant des codes précédents. Quand des erreurs apparaissaient, j'ai demandé à l'IA (Claude) de m'expliquer le problème. | Les différences entre `query()` et `prepare()`, et les types de retour des méthodes, que je ne connaissais pas. | J'ai compris les erreurs avec l'explication de l'IA et corrigé requête par requête. À la fin, la correction du bouton a été faite directement par l'IA. |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Après un enregistrement réussi, le serveur redirige vers `liste.php`. Le navigateur affiche donc une page obtenue en GET, et F5 recharge simplement la liste: le formulaire n'est pas renvoyé et aucun prêt n'est créé en double. Sans redirection, la page affichée serait le résultat du POST; F5 renverrait les mêmes données (le navigateur demande de confirmer le renvoi du formulaire). Dans mon code, le second envoi serait refusé car l'équipement est déjà « Prêté » (vérification de disponibilité); sans cette vérification, le prêt serait enregistré une deuxième fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,10 +67,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
+| Formulaire vide | (testé avec `curl` par l'IA, pas encore dans le navigateur) 4 erreurs affichées: nom, e-mail, date de sortie, date de retour. | Oui |
+| E-mail invalide | (testé avec `curl` par l'IA) message « L'e-mail n'est pas valide. »; nom, e-mail, dates et remarques restent dans les champs; `<b>` saisi dans les remarques affiché échappé. | Oui |
+| Retour antérieur à la sortie | (testé avec `curl` par l'IA) message « Le retour prévu ne peut pas être antérieur à la date de sortie. » | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | (testé avec `curl` par l'IA) redirection 302 vers `liste.php`, prêt ajouté en base, équipement passé à « Prêté », retiré de la liste déroulante. Dans le navigateur, j'ai vérifié que la redirection après un prêt fonctionne. | Oui |
 | Actualisation (F5) après enregistrement | | |
 | Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
 
@@ -130,6 +130,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : (à compléter, tests dans le navigateur)
 - **Apprentissage** : (à compléter avec mes mots)
 
+### Échange n° 4
+
+- **Partie / niveau** : partie 4, niveau 2 (semi-guidé). Indices pendant la partie; à la fin, correction directe demandée par moi (« Corrige moi ce qui ne va pas maintenant »), une fois que le code fonctionnait, pour avoir un code propre à reprendre plus tard.
+- **Essai seul avant le prompt** : 19 minutes. Mon code ne fonctionnait pas: une erreur s'affichait et je devais la comprendre.
+- **Prompt envoyé** : l'erreur « Warning: Trying to access array offset on value of type bool » collée telle quelle (lignes 53 et 56 de `detail.php`); la question de savoir si ma façon de désactiver le bouton était correcte; la demande de relecture de mon code corrigé; puis « Corrige moi ce qui ne va pas maintenant ».
+- **Réponse retenue** : `query()` ne prend pas de paramètre `?`, il faut `prepare()` puis `execute()`; le test 404 doit venir avant tout accès à `$equipement[...]` et couvrir `false` et `null`; le bouton « Emprunter » doit être un `<a>` placé dans un `if` pour disparaître, pas un `disabled`; affichage « rendu le … » ou « en cours » selon `date_retour_effective`. La dernière correction (bouton dans un `if`, date de retour) a été écrite directement par l'IA.
+- **Réponse rejetée ou modifiée** : (à compléter)
+- **Vérification effectuée** : navigateur (j'ai testé la redirection après un prêt, qui fonctionne parce que j'ai modifié celle du formulaire); l'IA a aussi testé avec `curl` (`?id=999` et `?id=abc` donnent 404, équipement prêté sans bouton, « en cours » pour un prêt non rendu).
+- **Apprentissage** : je commence à savoir quoi utiliser pour les requêtes et les méthodes de base. Certaines fonctions demandent quand même de consulter l'IA pour comprendre les erreurs et les problèmes du code.
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -145,6 +155,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 | `Error: Undefined constant PDO::ERRORMODE_EXCEPTION` (`inc/db.php`, ligne 7) | Faute d'orthographe dans le nom de la constante. | J'ai corrigé en `PDO::ERRMODE_EXCEPTION`. | Recopier le nom de la constante depuis la documentation PHP plutôt que de l'écrire de mémoire. |
 | `Warning: Array to string conversion` (`init.php`, ligne 12), puis « Base créée : Array équipements » | La méthode de lecture renvoyait la ligne entière sous forme de tableau, alors qu'on attendait un nombre. | J'ai utilisé la méthode qui renvoie directement une valeur (la première colonne de la première ligne). | Se demander ce que renvoie la méthode (tableau ou valeur) avant de l'afficher; au besoin, regarder avec `var_dump`. |
 | `Warning: Trying to access array offset on value of type int` (`liste.php`, lignes 56, 57, 58), puis `Fatal error: Uncaught TypeError: Cannot access offset of type string on string` (`liste.php`, ligne 56) | `fetch()` ne renvoyait qu'une seule ligne, donc le `foreach` parcourait ses colonnes: `$eq` valait un entier puis une chaîne, pas une ligne. | J'ai remplacé `fetch()` par `fetchAll()` à la ligne 5. | Se demander combien de lignes la méthode renvoie (une ou toutes) avant de la parcourir avec un `foreach`. |
+| `Warning: Trying to access array offset on value of type bool` (`detail.php`, lignes 53 et 56) | Ma requête avait une méthode de lecture qui ne renvoyait pas la ligne attendue (j'ai utilisé `fetchColumn` alors qu'il fallait une méthode qui renvoie des lignes), donc la variable n'était pas un tableau et le code ne pouvait pas lire ses valeurs. La requête était aussi écrite avec `query()` alors qu'elle contenait un `?`. | J'ai utilisé `prepare()` puis `execute()`, avec la méthode de lecture adaptée. | Avant d'utiliser le résultat d'une requête, se demander ce que renvoie la méthode (une valeur, une ligne ou toutes les lignes). Tester l'existence avant de lire les clés. |
+| Bouton « Emprunter » qui ne disparaît pas ni ne mène au formulaire (`detail.php`, ligne 72, `<button href="...">`) | J'ai cru qu'en changeant en `button` le problème disparaîtrait. Mais un `button` doit être de type `submit` et dépendre d'un formulaire. | J'ai remis un `<a>` dans un `if` (l'équipement doit être « Disponible »), plus simple que de modifier le formulaire. | Pour qu'un élément n'apparaisse pas, utiliser une condition `if`, pas `disabled`. |
 
 ---
 

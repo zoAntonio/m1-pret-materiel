@@ -64,14 +64,15 @@ $historiques = $stmt2->execute([$equipement_id]) ? $stmt2->fetchAll() : [];
                         <span class="badge text-bg-success"><?= e($equipement['etat']) ?> </span>
                     </div>
                 </div>
-                <?php $bool_dispo = ($equipement['etat'] === 'Disponible'); ?>
-                <button href="formulaire.php?id=<?= $equipement_id ?>" class="btn btn-primary" <?= !$bool_dispo ? 'disabled' : '' ?>>Emprunter</button>
+                <?php if ($equipement['etat'] === 'Disponible'): ?>
+                  <a href="formulaire.php?id=<?= $equipement_id ?>" class="btn btn-primary">Emprunter</a>
+                <?php endif; ?>
             </div>
             <div class="card-footer">
                 <small class="text-body-secondary">Historique des prêts</small>
                 <ul class="list-group list-group-flush">
                   <?php foreach ($historiques as $pret): ?>
-                    <li class="list-group-item"><?= e($pret['emprunteur']) ?> - <?= e($pret['date_sortie']) ?> -> <?= e($pret['date_retour_prevue']) ?> - <?= e($pret['date_retour_effective']) ?></li>
+                    <li class="list-group-item"><?= e($pret['emprunteur']) ?> - <?= e($pret['date_sortie']) ?> -> <?= e($pret['date_retour_prevue']) ?> (<?= $pret['date_retour_effective'] ? 'rendu le ' . e($pret['date_retour_effective']) : 'en cours' ?>)</li>
                   <?php endforeach; ?>
                 </ul>
             </div>
