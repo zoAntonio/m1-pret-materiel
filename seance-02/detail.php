@@ -1,3 +1,24 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+
+$equipement_id = (int) ($_GET['id'] ?? 0);
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+$equipement = $stmt->execute([$equipement_id]) ? $stmt->fetch() : null;
+
+
+if($equipement === false || $equipement === null) {
+    http_response_code(404);
+    echo "404 -Équipement introuvable.";
+    exit;
+}
+
+$stmt2 = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
+$historiques = $stmt2->execute([$equipement_id]) ? $stmt2->fetchAll() : [];
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +32,7 @@
   <header>
     <nav class="navbar navbar-expand-md bg-body-tertiary">
       <div class="container">
-        <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+        <a class="navbar-brand" href="index.php">Prêt de matériel</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
                 aria-expanded="false" aria-label="Afficher ou masquer la navigation">
@@ -20,10 +41,10 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav">
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+              <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+              <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
             </li>
           </ul>
         </div>
@@ -37,20 +58,21 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col">
-                        <h5 class="card-title">VP-001 - Vidéoprojecteur</h5>
+                        <h5 class="card-title"><?= e($equipement['reference']) ?> - <?= e($equipement['designation']) ?></h5>
                     </div>
                     <div class="col text-end">
-                        <span class="badge text-bg-success">Disponible</span>
+                        <span class="badge text-bg-success"><?= e($equipement['etat']) ?> </span>
                     </div>
                 </div>
-                <p class="card-text">Salle B12 - Acheté en 2023</p>
-                <a href="formulaire.html" class="btn btn-primary">Emprunter</a>
+                <?php $bool_dispo = ($equipement['etat'] === 'Disponible'); ?>
+                <button href="formulaire.php?id=<?= $equipement_id ?>" class="btn btn-primary" <?= !$bool_dispo ? 'disabled' : '' ?>>Emprunter</button>
             </div>
             <div class="card-footer">
                 <small class="text-body-secondary">Historique des prêts</small>
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item">Rakoto - 12/11 -> 14/11</li>
-                    <li class="list-group-item">Rasoa - 03/11 -> 05/11</li>
+                  <?php foreach ($historiques as $pret): ?>
+                    <li class="list-group-item"><?= e($pret['emprunteur']) ?> - <?= e($pret['date_sortie']) ?> -> <?= e($pret['date_retour_prevue']) ?> - <?= e($pret['date_retour_effective']) ?></li>
+                  <?php endforeach; ?>
                 </ul>
             </div>
         </div>

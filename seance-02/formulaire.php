@@ -13,8 +13,8 @@ $email = '';
 $date_sortie = '';
 $date_retour = '';
 $remarques = '';
-// Équipement présélectionné: POST si le formulaire a été envoyé, sinon ?equipement=N dans l'URL
-$equipement_id = (int) ($_POST['equipement'] ?? $_GET['equipement'] ?? 0);
+// Équipement présélectionné: POST si le formulaire a été envoyé, sinon ?equipement_id=N dans l'URL
+$equipement_id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
 
 // Vrai si $date est au format AAAA-MM-JJ et existe vraiment
 function date_valide(string $date): bool
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->execute(['Prêté', $equipement_id]);
 
             $pdo->commit();            // les deux requêtes ou aucune
-            header('Location: liste.php');
+            header('Location: detail.php?id='. $equipement_id);  // redirection vers la liste des équipements
             exit;                      // arrête le script après la redirection
         } catch (Exception $ex) {
             $pdo->rollBack();          // on annule tout
