@@ -202,59 +202,65 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> - GET pour lire et chercher : liste des équipements, et recherche dans la page liste.
+> - POST pour créer, modifier, supprimer.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Pour la protection contre les injections SQL, il est préférable de faire des requêtes préparées.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> C'est encoder et faciliter la transformation en HTML de la variable (avec leur type).
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Il faut rediriger après la réussite d'un POST pour éviter qu'il refasse une autre entrée de données.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> On utilise `require` pour ce dont on ne peut pas se passer et `include` pour ce qui est secondaire.
+>
+> - `include` : simple avertissement (warning), et la page continue de s'exécuter.
+> - `require` : erreur fatale, et le script s'arrête.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> La logique métier et tout le cerveau de la page se trouvent dans une seule page, ce qui n'est pas facile à maintenir.
+>
+> Les données à afficher sont visibles par les balises PHP, ce qui n'est pas facile à repérer une fois que plusieurs variables sont utilisées.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : la différence entre requête préparée et échappement HTML. La première protège la frontière PHP/base de données (injection SQL), le second celle PHP/navigateur (XSS), et les deux sont nécessaires. Je l'ai vu en vrai avec les expériences A et B. Aussi `GROUP BY` + `COUNT(*)` avec `fetchAll()`, grâce au défi D.
+- **Une notion encore floue** : le rôle exact de `htmlspecialchars` (ma réponse d'auto-évaluation était imprécise: il transforme `<`, `>`, `&`, `"`, `'` en entités HTML, ce n'est pas un encodage du type de la variable), et pourquoi une requête préparée est plus sûre qu'une concaténation (j'ai donné la règle, pas l'explication). Aussi la différence entre `query()` et `prepare()` + `execute()`, qui m'a fait faire la même erreur plusieurs fois (parties 2, 4 et 7: `fetch()` au lieu de `fetchAll()`).
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : (à compléter)
+- **Part du travail assistée par l'IA** (estimation en %) : (à compléter). Repères: partie 3 (`formulaire.php`) écrite en entier par l'IA; partie 4, correction finale du bouton par l'IA; parties 1, 2, 5, 6 et 7 écrites par moi, avec des explications d'erreurs de l'IA.
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. Du SQL au milieu du HTML, dans chaque page (`liste.php`, `detail.php`, `formulaire.php`, `index.php`).
+  2. `detail.php` n'utilise pas `inc/header.php` ni `inc/footer.php`: son HTML est dupliqué. Le titre passe aussi par une variable déclarée avant l'`include`, ce qui est fragile.
+  3. Les états (`'Disponible'`, `'Prêté'`, `'En panne'`) sont écrits en clair à plusieurs endroits (schéma, formulaire, détail), et le drapeau `FAILLES_ACTIVES` mélange code sûr et code vulnérable dans les mêmes fichiers.
+- **Question à poser en début de séance 3** : comment séparer le SQL du HTML (une couche d'accès aux données) sans tout réécrire?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | x | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | x | ☐ |
+| Requêtes préparées | ☐ | ☐ | x | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | x | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé
