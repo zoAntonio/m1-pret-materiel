@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 29 min (durée) | 1 | J'ai mis le code du TP dans `public/index.php`, puis j'ai mis `parse_url` et `rtrim` dans `chemin_courant()` en m'inspirant du code donné. Pour la config, j'ai déclaré les constantes dans `config.php`; pour `connecter()`, j'ai mis une condition pour savoir si la connexion existait déjà. | Trouver la différence entre `trim` et `rtrim`. L'utilisation de `static` aussi. | J'ai demandé à l'IA quelle était la différence et ce qui impactait ce changement. |
-| | 2 | | | |
+| 17 min (durée) | 2 | J'ai complété `routes.php` et `router.php` sans faute. Ensuite `public/index.php` (2.3) a été corrigé avec l'IA, hors méthode. | Sur les actions, je ne savais pas quoi mettre ni quelle était la situation attendue. L'erreur `Call to undefined function action_accueil()` s'affichait. | À compléter (les actions provisoires et `erreur()` ne sont pas encore écrites). |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -52,7 +52,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse (éléments fournis par l'IA, à reformuler avec mes mots):
+> - **Opérateur `...`:** c'est l'opérateur de décompression (*spread*). Il prend un tableau et passe chaque élément comme un argument séparé: `$action(...[12, 3])` revient à `$action(12, 3)`. Comme le nombre de paramètres varie selon la route (0, 1, 2 ou plus), une seule ligne suffit pour toutes les actions.
+> - **404 et 405:** un 404 veut dire que l'adresse n'existe pas du tout (aucune route ne correspond au chemin). Un 405 veut dire que l'adresse existe, mais pas avec cette méthode HTTP (par exemple un `GET` sur une route `POST`). Dans le code, `$chemin_connu` passe à `true` dès qu'un motif correspond au chemin; si aucune méthode ne correspond, on répond 405, et si aucun motif n'a correspondu, 404. Le client sait ainsi quoi corriger, et cela aide au débogage.
+> - **Conversion en entiers:** `preg_match` renvoie toujours des chaînes (`"12"`). `array_map('intval', ...)` les convertit une seule fois, dans le routeur, donc les actions reçoivent directement des `int` et n'ont pas à refaire la conversion. Le motif de la route filtre le format, et `intval` garantit le type avant le code métier (requêtes SQL, par exemple).
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -105,13 +108,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2, niveau 1 (guidé). Une partie de l'échange suit la méthode (indices); pour le 2.3, j'ai demandé la correction directe, hors méthode.
+- **Essai seul avant le prompt (durée, résultat)** : (à compléter). La partie a pris 17 min en tout.
+- **Prompt envoyé** : « Voici mon erreur et je ne comprends pas du tout ce qui cloche » (le texte de l'erreur n'était pas dans le message), puis « Pour la partie 2.3, aide-moi à le faire (on va corriger ça sans suivre les règles) ».
+- **Réponse retenue (résumé)** : l'erreur `undefined function` vient de ce que `src/actions.php` n'est pas inclus et ne définit aucune fonction, et de ce que `erreur()` n'existe pas; `routes.php` et `router.php` étaient corrects; `public/index.php` réécrit avec cinq `require_once` et `$routes = require ...`, sans le double chargement de `routes.php`.
+- **Réponse rejetée ou modifiée, avec la raison** : (à compléter)
+- **Vérification effectuée (documentation, test, relecture du code)** : tests lancés par l'IA avec `curl` sur `/`, `/equipements`, `/equipements/3`, `/equipements/abc`: l'erreur est maintenant seulement l'absence des actions. Mes propres vérifications: (à compléter)
+- **Apprentissage (une phrase, avec vos mots)** : (à compléter)
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -123,7 +126,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `Fatal error: Uncaught Error: Call to undefined function action_accueil()` (`src/router.php`, ligne 17); idem avec `action_liste()`, `action_detail()`, et `erreur()` à la ligne 24 | `src/actions.php` n'était pas inclus par `public/index.php` et ne contenait aucune fonction (un `echo` isolé); `erreur()` n'existe pas encore. | `public/index.php` réécrit avec `require_once` de `actions.php`; il reste à écrire les six actions provisoires et `erreur()`. | Inclure tous les fichiers de `src/` dans le point d'entrée, et vérifier que chaque fonction appelée par une route existe. |
 
 ---
 
