@@ -60,6 +60,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
 > Réponse :
+> - Un seul fichier PHP est accessible directement: `public/index.php`. Tout le reste (`src/`, `templates/`, `init.php`, `data/`) est hors de la racine du serveur. `/index.php` répond d'ailleurs 404 par le routeur.
+> - Ce que chaque ancienne page contenait et qui est maintenant écrit une seule fois:
+>   - la connexion à la base (`require` de `inc/db.php` et `connecter()` appelé dans chaque page) est désormais dans `src/db.php`;
+>   - la fonction `e()` et l'affichage de l'emprunteur sont dans `src/helpers.php`;
+>   - l'en-tête HTML (`<head>`, Bootstrap, CSS), la barre de navigation et le pied de page, recopiés dans `detail.php` à la main et dans `inc/header.php` et `inc/footer.php` pour les autres pages, sont dans `templates/layout.php`;
+>   - le script du thème clair/sombre est aussi dans `layout.php`;
+>   - le contrôle de la méthode (`$_SERVER['REQUEST_METHOD'] === 'POST'`) et la lecture de `$_GET['id']` sont faits par le routeur, qui passe `id` en paramètre aux actions;
+>   - les liens en `.php` sont remplacés par `url()`.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -114,6 +122,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse retenue (résumé)** : l'erreur `undefined function` vient de ce que `src/actions.php` n'est pas inclus et ne définit aucune fonction, et de ce que `erreur()` n'existe pas; `routes.php` et `router.php` étaient corrects; `public/index.php` réécrit avec cinq `require_once` et `$routes = require ...`, sans le double chargement de `routes.php`.
 - **Réponse rejetée ou modifiée, avec la raison** : (à compléter)
 - **Vérification effectuée (documentation, test, relecture du code)** : tests lancés par l'IA avec `curl` sur `/`, `/equipements`, `/equipements/3`, `/equipements/abc`: l'erreur est maintenant seulement l'absence des actions. Mes propres vérifications: (à compléter)
+- **Apprentissage (une phrase, avec vos mots)** : (à compléter)
+
+### Échange n° 3
+
+- **Partie / niveau** : partie 3, niveau 2 (semi-guidé). Réponse directe demandée, hors méthode.
+- **Essai seul avant le prompt (durée, résultat)** : (à compléter)
+- **Prompt envoyé** : le cahier des charges de la partie 3 collé tel quel, avec la demande de faire la partie.
+- **Réponse retenue (résumé)** : l'IA a écrit `src/helpers.php`, `src/actions.php`, `templates/layout.php` et les gabarits (`accueil`, `liste`, `detail`, `formulaire`, `erreur`); elle a supprimé `liste.php`, `detail.php`, `formulaire.php`, `index.php` et `inc/`, déplacé `css/` dans `public/css/`, et mis à jour `init.php`.
+- **Réponse rejetée ou modifiée, avec la raison** : (à compléter)
+- **Vérification effectuée (documentation, test, relecture du code)** : tests `curl` par l'IA sur toutes les routes: `/` 200, `/equipements` 200, `/equipements/1` 200, `/equipements/999` 404, `/prets/3/retour` en GET 405, `/index.php` 404, POST invalide ré-affiche les erreurs, POST valide redirige vers `/equipements/1`, retour d'un prêt en POST redirige, second retour 409. Mes propres vérifications: (à compléter)
 - **Apprentissage (une phrase, avec vos mots)** : (à compléter)
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
