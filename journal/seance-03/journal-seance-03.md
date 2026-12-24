@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | x | ☐ | ☐ |
+| Écrire une expression régulière simple | x | ☐ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | x | ☐ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | x | ☐ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | x | ☐ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
 
@@ -33,7 +33,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 29 min (durée) | 1 | J'ai mis le code du TP dans `public/index.php`, puis j'ai mis `parse_url` et `rtrim` dans `chemin_courant()` en m'inspirant du code donné. Pour la config, j'ai déclaré les constantes dans `config.php`; pour `connecter()`, j'ai mis une condition pour savoir si la connexion existait déjà. | Trouver la différence entre `trim` et `rtrim`. L'utilisation de `static` aussi. | J'ai demandé à l'IA quelle était la différence et ce qui impactait ce changement. |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -45,6 +45,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
 > Réponse :
+> - Ce qui change selon l'adresse visitée: la barre qui se trouve devant la requête, et le lien induit donc en erreur.
+> - Sans `rtrim`, le chemin vaut `/equipements/` dans un cas et `/equipements` dans l'autre. Ce sont deux chaînes différentes, et une route écrite pour `/equipements` ne correspond pas à `/equipements/`, qui donnerait un 404.
+> - Avec `rtrim($chemin, '/')`, les deux adresses donnent `/equipements` et vont à la même route. Le cas `/` est traité à part pour ne pas devenir une chaîne vide.
+> - Pourquoi `public/` est la racine du serveur: le serveur n'expose que ce qui se trouve dans sa racine. Avec `public/`, seul `public/index.php` est accessible depuis le navigateur; le code (`src/`), les gabarits (`templates/`), la configuration et la base (`data/`) restent hors de cette racine, donc personne ne peut les lire en tapant leur adresse. Avec `seance-03/` comme racine, `/src/db.php` ou `/data/pret.sqlite` seraient accessibles. (Formulation écrite par l'IA à ma demande, hors méthode.)
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -91,13 +95,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 1, niveau 1 (guidé). Une première partie de l'échange suit la méthode (indices, relecture); à la fin, j'ai demandé la correction directe, hors méthode.
+- **Essai seul avant le prompt (durée, résultat)** : 17 min.
+- **Prompt envoyé** : « Comment je peux faire ceci : Dans src/config.php, déclarez les constantes RACINE, DB_FILE et NOM_APPLICATION. Déplacez la connexion PDO [...] une seule fois par requête [...] ». Puis « Verifie moi si la partie 1 est correcte ou pas ? », « j'ai corriger donc maintenant c'est bon ? », et « Bon hors de notre methode quelles sont les choses que l'on doit corriger et corrige le moi et donne moi les reponses ». Avant, j'avais aussi demandé pourquoi la page d'index n'était pas la bonne malgré `php -S localhost:8000 -t public`.
+- **Réponse retenue (résumé)** : deux serveurs PHP tournaient sur le port 8000 (l'ancien sans `-t public`), l'IA a arrêté l'ancien à ma demande; `rtrim` à la place de `trim` dans `chemin_courant()`; `connecter()` avec `static $pdo = null;` et un `if ($pdo === null)` qui contient aussi `setAttribute` et `PRAGMA` (la forme `static $pdo = new PDO(...)` demande PHP 8.3, j'ai PHP 8.2.12); `require_once` pour `config.php` à la place de `include`.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune réponse rejetée. J'ai appliqué les corrections demandées (`rtrim`, `static` avec condition) et j'ai demandé à l'IA la version finale de `connecter()` et `require_once`, parce que la forme `static $pdo = new PDO(...)` ne marche pas avec ma version de PHP (8.2.12).
+- **Vérification effectuée (documentation, test, relecture du code)** : tests lancés par l'IA en ligne de commande: `chemin_courant()` sur `/`, `/equipements`, `/equipements/`, `/equipements/3?q=x`; `var_dump(connecter() === connecter())` donne `true`. De mon côté: relecture de mon code après les remarques de l'IA, et vérification dans le navigateur après avoir lancé `php -S localhost:8000 -t public` (c'est là que j'ai vu que l'ancien serveur affichait encore l'ancien `index.php`).
+- **Apprentissage (une phrase, avec vos mots)** : j'ai compris la différence entre `rtrim` et `trim`.
 
 ### Échange n° 2
 
