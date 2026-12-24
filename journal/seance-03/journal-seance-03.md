@@ -6,7 +6,7 @@
 | **Nom et prénom** | RANDRIANANDRIANINA Zo Heriniaina Antonio  |
 | **Date** | 23/12/2026 |
 | **Durée réelle** |  |
-| **Dépôt public** |  |
+| **Dépôt public** | https://github.com/zoAntonio/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** | |
 | **Système et version de PHP** |  |
