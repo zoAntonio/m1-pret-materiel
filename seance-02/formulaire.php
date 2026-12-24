@@ -119,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div class="mb-3">
         <label for="equipement" class="form-label">Équipement</label>
-        <select id="equipement" name="equipement" class="form-select">
+        <select id="equipement" name="id" class="form-select">
           <?php foreach ($equipements as $eq): ?>
             <option value="<?= (int) $eq['id'] ?>"<?= (int) $eq['id'] === $equipement_id ? ' selected' : '' ?>>
               <?= e($eq['reference']) ?> - <?= e($eq['designation']) ?>

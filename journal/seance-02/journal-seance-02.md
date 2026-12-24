@@ -36,8 +36,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 50 min (durée) | 3 | J'ai commencé `formulaire.php` moi-même, avec les indices de l'IA: test de la méthode POST (`$_SERVER['REQUEST_METHOD']`), tableau `$erreurs`, lecture des champs avec `trim()` et `?? ''`, validation du nom, de l'e-mail (`filter_var`) et des dates, puis une première version de la transaction et de la redirection. Mon temps étant écoulé, l'IA a écrit la version complète: validations séparées, vérification de la disponibilité par requête préparée, transaction (prêt + état « Prêté »), redirection vers `liste.php`, affichage des erreurs, valeurs conservées avec `e()`, présélection `?equipement=N`. | Confusion entre `query()` et `prepare()` + `execute()` (méthode de lecture chaînée au mauvais endroit); noms de colonnes de `prets` devinés au lieu de lire `schema.sql` (`nom`, `designation` n'existent pas); casse de `'Disponible'` dans le `WHERE`. | J'ai relu `schema.sql` pour les colonnes, puis j'ai demandé à l'IA de faire la version complète. Elle a aussi testé avec `curl`; je dois refaire les tests dans le navigateur. |
 | 20 min (durée) | 4 | J'ai écrit `detail.php` moi-même en m'inspirant des codes précédents. Quand des erreurs apparaissaient, j'ai demandé à l'IA (Claude) de m'expliquer le problème. | Les différences entre `query()` et `prepare()`, et les types de retour des méthodes, que je ne connaissais pas. | J'ai compris les erreurs avec l'explication de l'IA et corrigé requête par requête. À la fin, la correction du bouton a été faite directement par l'IA. |
 | 15 min (durée) | 5 | J'ai copié l'en-tête et les dépendances du pied de page depuis le HTML des pages vers `inc/header.php` et `inc/footer.php`, puis je les ai inclus petit à petit dans chaque page. Le titre est défini dans chaque page; l'`include` lit simplement la variable. | L'insertion des `include`: la variable du titre n'arrivait pas dans le fichier inclus. | Pour transmettre la variable à la page incluse, il faut la déclarer avant l'`include`: j'ai déplacé la déclaration au-dessus. |
-| | 6 | | | |
-| | 7 | | | |
+| 13 min (durée) | 6 | J'ai fait l'expérience A (injection SQL avec `' OR '1'='1` sur la recherche, puis correction par requête préparée) et l'expérience B (faille XSS avec `<script>alert('XSS')</script>` comme nom d'emprunteur, puis correction avec `e()`). Détails dans la section 4. | (non précisé) | (non précisé) |
+| 20 min (durée) | 7 | Défi D: tableau de bord sur `index.php`, une requête `GROUP BY etat` avec `COUNT(*)`, une carte par état. | `fetch()` au lieu de `fetchAll()` (même erreur qu'en partie 2); `</div>` en trop. | Remplacé par `fetchAll()`, structure HTML corrigée. |
 
 ### Questions posées par le TP
 
@@ -59,7 +59,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, une requête préparée ne suffit pas. Elle protège contre l'injection SQL: les valeurs sont envoyées séparément de la requête, donc `' OR '1'='1` est traité comme du texte et jamais comme du SQL. Elle ne protège pas contre le XSS, car le texte stocké en base reste tel quel et devient dangereux quand on l'affiche en HTML.
+>
+> Les deux protections ne sont pas interchangeables, car elles protègent deux endroits différents:
+> - La requête préparée protège la **frontière entre le PHP et la base de données**. Elle empêche une entrée de modifier la requête SQL.
+> - L'échappement HTML (`htmlspecialchars` dans `e()`) protège la **frontière entre le PHP et le navigateur**. Il transforme `<` en `&lt;`, donc le navigateur affiche le texte au lieu de l'exécuter.
+>
+> Avec une requête préparée seule, le nom `<script>…` est enregistré proprement mais s'exécute à l'affichage. Il faut donc les deux: requête préparée à l'entrée de la base, échappement à l'affichage.
 
 ---
 
@@ -80,19 +86,22 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql_execute = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : `Caméra`. La requête est `... LIKE '%Caméra%' ...` et seul l'équipement correspondant s'affiche.
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+  - Requête obtenue : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
+  - Résultat : tous les équipements s'affichent, y compris ceux qui ne correspondent pas.
+  - Explication : le `'` saisi ferme la chaîne SQL, puis `OR '1'='1` ajoute une condition toujours vraie. Le `WHERE` laisse alors passer toutes les lignes. L'utilisateur a modifié la structure de la requête, pas seulement la valeur recherchée.
+- **Correction appliquée** (copiez la ligne de code) : `$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference'); $stmt->execute(['%' . $q . '%']);`
+- **Résultat après correction** : la même recherche ne renvoie aucun équipement. Le texte `' OR '1'='1` est cherché comme une désignation, et aucune ne le contient.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : dans `detail.php`, `<?= $pret['emprunteur'] ?>` à la place de `<?= e($pret['emprunteur']) ?>`. Dans mon code, c'est `afficher_emprunteur()` qui renvoie la valeur brute quand `FAILLES_ACTIVES` est vrai.
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : à l'ouverture de la page de l'équipement, une boîte d'alerte « XSS » s'affiche. Le nom n'apparaît pas dans l'historique.
+- **Explication** : sans échappement, le navigateur lit `<script>` comme une vraie balise HTML et exécute le code. Un attaquant pourrait voler des cookies, rediriger l'utilisateur ou modifier la page, et le code s'exécute chez chaque visiteur de la page.
+- **Correction appliquée et résultat** : remettre `e()`, donc `<?= e($pret['emprunteur']) ?>`. Au rechargement, la page affiche le texte `<script>alert('XSS')</script>` tel quel dans l'historique, sans alerte. En source, on voit `&lt;script&gt;…`.
 
 ---
 
@@ -150,6 +159,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : navigateur.
 - **Apprentissage** : la variable doit être déclarée avant l'`include` pour que le fichier inclus puisse la lire.
 
+### Échange n° 6
+
+- **Partie / niveau** : partie 7, niveau 3 (défi D).
+- **Essai seul avant le prompt** : 15 min. J'ai écrit la requête et le code de `index.php` moi-même, puis une erreur est apparue et j'ai demandé à l'IA.
+- **Prompt envoyé** : mon plan (« trouver la requête, savoir quel composant j'utilise »), puis l'erreur « Cannot access offset of type string on string » (`index.php`, ligne 26), puis « Le défi est-il terminé ? », puis la question sur la limite de l'état vide.
+- **Réponse retenue** : `GROUP BY` + `COUNT(*)` avec un exemple sur un autre cas; l'erreur vient de `fetch()` (une seule ligne) à remplacer par `fetchAll()`; retirer `designation` du `SELECT`, donner l'alias `nb`, équilibrer les `</div>`. Pour l'état vide, trois variantes comparées (PHP, SQL avec `LEFT JOIN`, limite assumée).
+- **Réponse rejetée ou modifiée** : variante PHP pour l'état vide non retenue, je garde la limite. J'ai gardé les explications sur `GROUP BY`, `fetchAll()`, l'alias `nb`, la suppression de `designation` et le `</div>` en trop.
+- **Vérification effectuée** : navigateur (rechargement de la page après correction); l'IA a lancé `php index.php` (3 cartes: Disponible 1, En panne 1, Prêté 2; 12 `<div` pour 12 `</div>`).
+- **Apprentissage** : `GROUP BY` regroupe les lignes qui ont la même valeur et `COUNT(*)` compte chaque groupe; une requête de lecture de plusieurs lignes se lit avec `fetchAll()`, comme en partie 2; un `GROUP BY` ne renvoie que les valeurs présentes, donc un état à 0 n'apparaît pas.
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -172,10 +191,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D, tableau de bord sur `index.php`.
+- **Démarche suivie** : une seule requête de regroupement, `SELECT COUNT(*) as nb, etat FROM equipements GROUP BY etat ORDER BY etat`, lue avec `fetchAll()`, puis une carte Bootstrap par état avec `foreach`. Corrections faites: `fetch()` remplacé par `fetchAll()` (erreur « Cannot access offset of type string on string », ligne 26), colonne `designation` inutile retirée du `SELECT`, alias `nb` à la place de `COUNT(*)`, `</div>` en trop retiré. Défi terminé en 20 minutes, dont 15 minutes seul avant le premier prompt.
+- **Résultat** (captures dans `journal/seance-02/captures/`) : la page affiche une carte par état présent dans la base. Capture: (à compléter).
+- **Limites constatées** : un état qui n'a aucun équipement (par exemple « En panne » à 0) n'a pas de ligne dans le `GROUP BY`, donc aucune carte n'est affichée. Je laisse cette limite telle quelle. Variante possible, non retenue: initialiser les trois états à 0 en PHP avant d'écraser avec les résultats.
 
 ---
 
