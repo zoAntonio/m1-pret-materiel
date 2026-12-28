@@ -5,7 +5,7 @@
 | **Numéro ETU** | 2772 |
 | **Nom et prénom** | RANDRIANANDRIANINA Zo Heriniaina Antonio  |
 | **Date** | 23/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | au moins 2 h 04 (somme des durées notées : parties 1, 2 et 6 en entier, essais seuls pour les parties 3 à 5) |
 | **Dépôt public** | https://github.com/zoAntonio/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** | |
@@ -193,62 +193,64 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 8. Auto-évaluation finale (sans IA, de mémoire)
 
+*Réponses écrites avec mes mots, après une révision et une correction avec l'IA (échange n° 8) : elles ne sont donc pas « sans IA ».*
+
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> `index.php` dans `public/` : tout passe par là. Le code se charge et le routeur choisit l'action. En séance 2, chaque page était appelée directement et devait répéter les inclusions, la connexion et les contrôles. Maintenant c'est écrit une seule fois, et c'est réutilisable. Le dossier `public/` permet de protéger les fichiers qui n'y sont pas.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Le serveur ne peut envoyer que ce qui est dans sa racine. Les autres dossiers sont en dehors, donc personne ne peut les obtenir.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> `REQUEST_URI` contient le chemin et les paramètres. Grâce à `parse_url`, on peut isoler le chemin.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 veut dire qu'aucune route ne correspond à l'adresse. 405 veut dire que l'adresse existe, mais pas avec cette méthode.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` met de côté tout ce qui devrait être affiché, au lieu de l'envoyer au navigateur. `ob_get_clean()` rend ce texte sous forme de chaîne et vide le tampon. `vue()` peut ainsi fabriquer le contenu de la page, puis le placer dans le layout.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Les requêtes SQL sont écrites dans les actions : la base et la logique sont mélangées, donc changer une requête oblige à modifier l'action. Les actions sont des fonctions globales : plus l'application grandit, plus elles sont difficiles à ranger.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : le point d'entrée unique et la différence entre 404 et 405. (évaluation proposée par l'IA)
+- **Une notion encore floue** : la mise en tampon avec `ob_start()` et `ob_get_clean()`, et le rôle de `parse_url` par rapport à `rtrim`. (évaluation proposée par l'IA)
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+- **Part du travail assistée par l'IA** (estimation en %) : 65 %
+- **Trois limites de mon code actuel (pour la séance 4)** (relevées par l'IA) :
+  1. Les requêtes SQL sont écrites dans les actions (`src/actions.php`), mélangées à la logique.
+  2. `action_enregistrer()` fait tout à la fois : lecture du formulaire, validation, enregistrement et affichage.
+  3. Les actions et les helpers sont des fonctions globales, sans organisation en objets.
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | x |
+| Écrire une expression régulière simple | ☐ | ☐ | x | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | x |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | x | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
 - [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé
