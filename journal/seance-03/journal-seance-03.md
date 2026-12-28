@@ -8,7 +8,7 @@
 | **Durée réelle** | au moins 2 h 04 (somme des durées notées : parties 1, 2 et 6 en entier, essais seuls pour les parties 3 à 5) |
 | **Dépôt public** | https://github.com/zoAntonio/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 666c6e2 |
 | **Système et version de PHP** | Windows 11, PHP 8.2.12 |
 
 ---
