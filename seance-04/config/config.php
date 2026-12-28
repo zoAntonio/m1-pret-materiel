@@ -1,2 +1,5 @@
 <?php
-// À écrire : partie 2
+const RACINE = __DIR__ . '/..';
+const DB_FILE = RACINE . '/data/pret.sqlite';
+const NOM_APPLICATION = 'Pret Materiel';
+

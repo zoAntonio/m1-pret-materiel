@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | | 1 | J'ai complété `app/Core/Database.php` et commencé `app/Models/Equipement.php` (`trouver`, puis les autres méthodes). L'IA a corrigé et terminé `tous`, `disponibles`, `estDisponible` et `decompte` à ma demande. | `tous` levait un `TypeError` (`query()` ne prend pas de paramètres) ; `estDisponible` utilisait `$this->id` et une colonne qui n'existe pas. | Requête préparée (`prepare` puis `execute`) pour la recherche ; `estDisponible(int $id)` statique, sur l'état de l'équipement (avec l'IA). |
-| | 2 | | | |
+| | 2 | J'ai déplacé `config.php` dans `config/`, complété `app/autoload.php` et `public/index.php`, puis écrit `essai.php`. L'IA a corrigé `init.php`, le préfixe du chargeur et les `require` de `essai.php`. | `php init.php` échouait (`src/config.php` introuvable) et je ne comprenais pas comment le chargeur trouve les classes. | `init.php` charge `config/config.php` et l'autoload ; préfixe `App\` ; explication du chargeur par l'IA. |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,7 @@ this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle la fonction du chargeur la premiere fois qu'on utilise une classe qui n'est pas encore chargée. Si le nom du fichier ne correspond pas au nom de la classe. la fonction ne trouve pas le fichier et ne charge rien. Une erreur affiche alors class not found.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -92,13 +92,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : partie 1, niveau 1 (guidé). 
+- **Partie / niveau** : partie 1, niveau 1 (guidé). 30min durée. 
 - **Essai seul avant le prompt (durée, résultat)** : essai fait, 12 min : `trouver` correcte ; `tous`, `disponibles` et `estDisponible` écrites avec des erreurs, `decompte` commencée.
 - **Prompt envoyé** : j'ai demandé de vérifier mes fonctions et de les corriger et me donner une explication sur les erreurs.
 - **Réponse retenue (résumé)** : `tous` en requête préparée avec `LIKE` ; `estDisponible(int $id)` statique, sur l'état de l'équipement ; `decompte` avec `FETCH_KEY_PAIR` ; guillemets simples autour de `'Disponible'`.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : test en ligne de commande par l'IA des méthodes du modèle, résultats conformes aux données de `schema.sql`.
 - **Apprentissage (une phrase, avec vos mots)** : une methode static est uiliser pour la classe. on utilise self pour ça. Et this pour les objets courant et les proprietes et methode d'instances. 
+
+### Échange n° 2
+
+- **Partie / niveau** : partie 2, niveau 1 (guidé). Correction faite par l'IA à ma demande, hors méthode.
+- **Essai seul avant le prompt (durée, résultat)** : essai fait 15min , durée non notée : `config.php` déplacé, chargeur et `essai.php` écrits ; `php init.php` échouait.
+- **Prompt envoyé** : j'ai envoyé le message d'erreur et demandé de corriger ce que j'avais modifié, avec une note sur ce qui n'avait pas fonctionné ; puis demandé la réponse à la question sur le chargeur.
+- **Réponse retenue (résumé)** : correction de `init.php`, du préfixe du chargeur et des `require` de `essai.php` ; explication du chargeur. Ma réponse à la question de la partie 2 reprend cette explication.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `php init.php` puis `php essai.php` lancés par l'IA : 4 équipements affichés.
+- **Apprentissage (une phrase, avec vos mots)** : autoload nous permet d'eviter de faire des include a tous moments et de charger en une seule fois les objets que l'on utilise. Et aussi pouvoir faciliter la recherce de l'emplacement du fichier grace à son formattage. 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -113,6 +123,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | `TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, array given` (`app/Models/Equipement.php`, ligne 17) | J'ai passé les paramètres de la recherche à `query()`, qui ne les accepte pas. | `prepare()` puis `execute()` avec le paramètre. | Utiliser `prepare` et `execute` dès qu'une requête reçoit une valeur. |
 | Aucun message (vu à la relecture) : la recherche dans `tous` ne trouvait que la désignation exacte. | J'ai comparé avec `=`. | `LIKE` avec `%` avant et après le texte cherché. | Tester avec une partie d'un mot, par exemple « rasp ». |
 | Aucun message (vu à la relecture, fonction pas encore exécutée) : `estDisponible` (`app/Models/Equipement.php`). | Méthode non statique, `$this->id` qui n'existe pas et colonne `date_retour` absente de la table `prets`. | `static estDisponible(int $id)`, qui lit `equipements.etat`. | Vérifier les noms de colonnes dans `schema.sql` et exécuter chaque méthode après l'avoir écrite. |
+| `Fatal error: Uncaught Error: Failed opening required 'D:\ITU\M1\projets\m1-pret-materiel\seance-04/src/config.php'` (`init.php`, ligne 2) | J'avais déplacé `config.php` dans `config/`, mais `init.php` chargeait encore l'ancien chemin. | `init.php` charge `config/config.php` et `app/autoload.php`, puis utilise `Database::connexion()`. | Après un déplacement, chercher tous les `require` qui visent l'ancien chemin. |
+| Aucun message (vu à la relecture, avant exécution) : `essai.php` n'avait aucun `require`. | `use` ne charge rien : le chargeur n'était pas enregistré. | Ajout des `require` de `config/config.php` et `app/autoload.php`. | Tout script lancé directement doit charger la configuration et l'autoload. |
+| Aucun message (vu à la relecture, avant exécution) : préfixe `App\Models\` dans `app/autoload.php`. | `Equipement` aurait été cherché dans `app/Equipement.php`. | Préfixe `App\`. | Le préfixe `App\` correspond au dossier `app/`, le reste du nom au chemin. |
 
 ---
 
