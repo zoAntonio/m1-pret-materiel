@@ -5,10 +5,10 @@
 | **Numéro ETU** | 2772 |
 | **Nom et prénom** |RANDRIANANDRIANINA Zo Heriniaina Antonio |
 | **Date** | 21/12/2026 |
-| **Durée réelle** | 1h |
+| **Durée réelle** | 2h25 |
 | **Dépôt public** | https://github.com/zoAntonio/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 14195c5 |
 
 ---
 
