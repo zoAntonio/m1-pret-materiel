@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | x | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | x |
+| Écrire un test automatisé simple | ☐ | x | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | x | ☐ | ☐ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
 
@@ -33,7 +33,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| | 1 | J'ai complété `app/Core/Database.php` et commencé `app/Models/Equipement.php` (`trouver`, puis les autres méthodes). L'IA a corrigé et terminé `tous`, `disponibles`, `estDisponible` et `decompte` à ma demande. | `tous` levait un `TypeError` (`query()` ne prend pas de paramètres) ; `estDisponible` utilisait `$this->id` et une colonne qui n'existe pas. | Requête préparée (`prepare` puis `execute`) pour la recherche ; `estDisponible(int $id)` statique, sur l'état de l'équipement (avec l'IA). |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -44,7 +44,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : Static devant une methode veut dire que la methode appartient à la classe et non à l'objet. On l'appelle sur sa classe comme Database::connexion(). 
+self: sert à utiliser la classe elle-meme , et pour les elements statiques. 
+this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d'instance. 
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
@@ -90,23 +92,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : mise en place (section 3 du TP), sans niveau
-- **Essai seul avant le prompt (durée, résultat)** : aucun essai indiqué (réponse directe demandée)
-- **Prompt envoyé** : « Bon sans suivre les regles dites. Fais moi la mise en place du projet ici sur la seance 4.OK »
-- **Réponse retenue (résumé)** : l'IA a créé l'arborescence `config/`, `app/`, `tests/` avec des fichiers squelettes (classes vides, sans code des parties). `src/` et `templates/` sont conservés.
+- **Partie / niveau** : partie 1, niveau 1 (guidé). 
+- **Essai seul avant le prompt (durée, résultat)** : essai fait, 12 min : `trouver` correcte ; `tous`, `disponibles` et `estDisponible` écrites avec des erreurs, `decompte` commencée.
+- **Prompt envoyé** : j'ai demandé de vérifier mes fonctions et de les corriger et me donner une explication sur les erreurs.
+- **Réponse retenue (résumé)** : `tous` en requête préparée avec `LIKE` ; `estDisponible(int $id)` statique, sur l'état de l'équipement ; `decompte` avec `FETCH_KEY_PAIR` ; guillemets simples autour de `'Disponible'`.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** : faite par l'IA : `php -l` sans erreur ; `/` et `/equipements` en 200, adresse inconnue en 404.
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test en ligne de commande par l'IA des méthodes du modèle, résultats conformes aux données de `schema.sql`.
+- **Apprentissage (une phrase, avec vos mots)** : une methode static est uiliser pour la classe. on utilise self pour ça. Et this pour les objets courant et les proprietes et methode d'instances. 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -118,7 +110,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, array given` (`app/Models/Equipement.php`, ligne 17) | J'ai passé les paramètres de la recherche à `query()`, qui ne les accepte pas. | `prepare()` puis `execute()` avec le paramètre. | Utiliser `prepare` et `execute` dès qu'une requête reçoit une valeur. |
+| Aucun message (vu à la relecture) : la recherche dans `tous` ne trouvait que la désignation exacte. | J'ai comparé avec `=`. | `LIKE` avec `%` avant et après le texte cherché. | Tester avec une partie d'un mot, par exemple « rasp ». |
+| Aucun message (vu à la relecture, fonction pas encore exécutée) : `estDisponible` (`app/Models/Equipement.php`). | Méthode non statique, `$this->id` qui n'existe pas et colonne `date_retour` absente de la table `prets`. | `static estDisponible(int $id)`, qui lit `equipements.etat`. | Vérifier les noms de colonnes dans `schema.sql` et exécuter chaque méthode après l'avoir écrite. |
 
 ---
 
