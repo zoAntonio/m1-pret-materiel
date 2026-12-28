@@ -1,0 +1,201 @@
+# Journal de la séance 4 : MVC fait maison
+
+| | |
+|---|---|
+| **Numéro ETU** | 2772 |
+| **Nom et prénom** | RANDRIANANDRIANINA Zo Heriniaina Antonio |
+| **Date** | 28/12/2026 |
+| **Durée réelle** | |
+| **Dépôt public** | https://github.com/zoAntonio/m1-pret-materiel |
+| **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
+| **Dernier commit** | |
+| **Système et version de PHP** | Windows 11, PHP 8.2.12 |
+
+---
+
+## 1. Avant de commencer (3 min)
+
+Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
+
+| Compétence | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | x | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | x |
+| Écrire un test automatisé simple | ☐ | x | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | x | ☐ | ☐ |
+
+Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
+
+---
+
+## 2. Journal des étapes
+
+| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
+|---|---|---|---|---|
+| | 1 | J'ai complété `app/Core/Database.php` et commencé `app/Models/Equipement.php` (`trouver`, puis les autres méthodes). L'IA a corrigé et terminé `tous`, `disponibles`, `estDisponible` et `decompte` à ma demande. | `tous` levait un `TypeError` (`query()` ne prend pas de paramètres) ; `estDisponible` utilisait `$this->id` et une colonne qui n'existe pas. | Requête préparée (`prepare` puis `execute`) pour la recherche ; `estDisponible(int $id)` statique, sur l'état de l'équipement (avec l'IA). |
+| | 2 | J'ai déplacé `config.php` dans `config/`, complété `app/autoload.php` et `public/index.php`, puis écrit `essai.php`. L'IA a corrigé `init.php`, le préfixe du chargeur et les `require` de `essai.php`. | `php init.php` échouait (`src/config.php` introuvable) et je ne comprenais pas comment le chargeur trouve les classes. | `init.php` charge `config/config.php` et l'autoload ; préfixe `App\` ; explication du chargeur par l'IA. |
+| | 3 | | | |
+| | 4 | | | |
+| | 5 | | | |
+| | 6 | | | |
+
+### Questions posées par le TP
+
+**Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
+
+> Réponse : Static devant une methode veut dire que la methode appartient à la classe et non à l'objet. On l'appelle sur sa classe comme Database::connexion(). 
+self: sert à utiliser la classe elle-meme , et pour les elements statiques. 
+this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d'instance. 
+
+**Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
+
+> Réponse : PHP appelle la fonction du chargeur la premiere fois qu'on utilise une classe qui n'est pas encore chargée. Si le nom du fichier ne correspond pas au nom de la classe. la fonction ne trouve pas le fichier et ne charge rien. Une erreur affiche alors class not found.
+
+**Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
+
+> Réponse :
+
+**Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
+
+> Réponse :
+
+**Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
+
+> Réponse :
+
+---
+
+## 3. Résultats de `php tests/modeles.php` et audit des dépendances (partie 5)
+
+| Test | Résultat observé | Conforme à l'attendu ? |
+|---|---|---|
+| Nombre de vérifications écrites et nombre réussies | | |
+| `grep -rn "Database" app/Controllers app/Views` | | |
+| `grep -rnE "echo|<html|<div" app/Models` | | |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+
+---
+
+## 4. Expérience A de la partie 5 : modifier une règle de gestion
+
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
+- **Même modification dans la séance 2 : fichiers concernés** :
+- **Conclusion sur la séparation des responsabilités** :
+
+---
+
+## 5. Journal IA
+
+Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
+
+### Échange n° 1
+
+- **Partie / niveau** : partie 1, niveau 1 (guidé). 30min durée. 
+- **Essai seul avant le prompt (durée, résultat)** : essai fait, 12 min : `trouver` correcte ; `tous`, `disponibles` et `estDisponible` écrites avec des erreurs, `decompte` commencée.
+- **Prompt envoyé** : j'ai demandé de vérifier mes fonctions et de les corriger et me donner une explication sur les erreurs.
+- **Réponse retenue (résumé)** : `tous` en requête préparée avec `LIKE` ; `estDisponible(int $id)` statique, sur l'état de l'équipement ; `decompte` avec `FETCH_KEY_PAIR` ; guillemets simples autour de `'Disponible'`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test en ligne de commande par l'IA des méthodes du modèle, résultats conformes aux données de `schema.sql`.
+- **Apprentissage (une phrase, avec vos mots)** : une methode static est uiliser pour la classe. on utilise self pour ça. Et this pour les objets courant et les proprietes et methode d'instances. 
+
+### Échange n° 2
+
+- **Partie / niveau** : partie 2, niveau 1 (guidé). Correction faite par l'IA à ma demande, hors méthode.
+- **Essai seul avant le prompt (durée, résultat)** : essai fait 15min , durée non notée : `config.php` déplacé, chargeur et `essai.php` écrits ; `php init.php` échouait.
+- **Prompt envoyé** : j'ai envoyé le message d'erreur et demandé de corriger ce que j'avais modifié, avec une note sur ce qui n'avait pas fonctionné ; puis demandé la réponse à la question sur le chargeur.
+- **Réponse retenue (résumé)** : correction de `init.php`, du préfixe du chargeur et des `require` de `essai.php` ; explication du chargeur. Ma réponse à la question de la partie 2 reprend cette explication.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `php init.php` puis `php essai.php` lancés par l'IA : 4 équipements affichés.
+- **Apprentissage (une phrase, avec vos mots)** : autoload nous permet d'eviter de faire des include a tous moments et de charger en une seule fois les objets que l'on utilise. Et aussi pouvoir faciliter la recherce de l'emplacement du fichier grace à son formattage. 
+
+*(Dupliquez le bloc autant de fois que nécessaire.)*
+
+---
+
+## 6. Erreurs et corrections
+
+Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
+
+| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
+|---|---|---|---|
+| `TypeError: PDO::query(): Argument #2 ($fetchMode) must be of type ?int, array given` (`app/Models/Equipement.php`, ligne 17) | J'ai passé les paramètres de la recherche à `query()`, qui ne les accepte pas. | `prepare()` puis `execute()` avec le paramètre. | Utiliser `prepare` et `execute` dès qu'une requête reçoit une valeur. |
+| Aucun message (vu à la relecture) : la recherche dans `tous` ne trouvait que la désignation exacte. | J'ai comparé avec `=`. | `LIKE` avec `%` avant et après le texte cherché. | Tester avec une partie d'un mot, par exemple « rasp ». |
+| Aucun message (vu à la relecture, fonction pas encore exécutée) : `estDisponible` (`app/Models/Equipement.php`). | Méthode non statique, `$this->id` qui n'existe pas et colonne `date_retour` absente de la table `prets`. | `static estDisponible(int $id)`, qui lit `equipements.etat`. | Vérifier les noms de colonnes dans `schema.sql` et exécuter chaque méthode après l'avoir écrite. |
+| `Fatal error: Uncaught Error: Failed opening required 'D:\ITU\M1\projets\m1-pret-materiel\seance-04/src/config.php'` (`init.php`, ligne 2) | J'avais déplacé `config.php` dans `config/`, mais `init.php` chargeait encore l'ancien chemin. | `init.php` charge `config/config.php` et `app/autoload.php`, puis utilise `Database::connexion()`. | Après un déplacement, chercher tous les `require` qui visent l'ancien chemin. |
+| Aucun message (vu à la relecture, avant exécution) : `essai.php` n'avait aucun `require`. | `use` ne charge rien : le chargeur n'était pas enregistré. | Ajout des `require` de `config/config.php` et `app/autoload.php`. | Tout script lancé directement doit charger la configuration et l'autoload. |
+| Aucun message (vu à la relecture, avant exécution) : préfixe `App\Models\` dans `app/autoload.php`. | `Equipement` aurait été cherché dans `app/Equipement.php`. | Préfixe `App\`. | Le préfixe `App\` correspond au dossier `app/`, le reste du nom au chemin. |
+
+---
+
+## 7. Défi de niveau 3 (si réalisé)
+
+- **Défi choisi** (A, B, C ou D) :
+- **Démarche suivie** :
+- **Résultat** (captures dans `journal/seance-04/captures/`) :
+- **Limites constatées** :
+
+---
+
+## 8. Auto-évaluation finale (sans IA, de mémoire)
+
+**1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
+
+> 
+
+**2. Deux règles de dépendance entre modèle, vue et contrôleur**
+
+> 
+
+**3. Rôle du chargeur automatique et association d'une classe à un fichier**
+
+> 
+
+**4. Pourquoi tester un modèle sans passer par le navigateur ?**
+
+> 
+
+**5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
+
+> 
+
+**6. Deux limites de ce MVC fait maison**
+
+> 
+
+---
+
+## 9. Bilan
+
+- **Une notion maintenant claire** :
+- **Une notion encore floue** :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
+- **Part du travail assistée par l'IA** (estimation en %) :
+- **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
+  1.
+  2.
+  3.
+- **Question à poser en début de séance 5** :
+
+### Niveau perçu après la séance
+
+| Compétence | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+
+---
+
+## 10. Liste de contrôle avant rendu
+
+- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [ ] Numéro ETU renseigné en tête de journal
+- [ ] Journal placé dans `journal/seance-04/` du dépôt public
+- [ ] Captures dans `journal/seance-04/captures/`
+- [ ] Sources placées dans `seance-04/`, commits poussés
+- [ ] Tag `seance-04` créé et poussé
