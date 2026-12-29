@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | | 1 | J'ai complété `app/Core/Database.php` et commencé `app/Models/Equipement.php` (`trouver`, puis les autres méthodes). L'IA a corrigé et terminé `tous`, `disponibles`, `estDisponible` et `decompte` à ma demande. | `tous` levait un `TypeError` (`query()` ne prend pas de paramètres) ; `estDisponible` utilisait `$this->id` et une colonne qui n'existe pas. | Requête préparée (`prepare` puis `execute`) pour la recherche ; `estDisponible(int $id)` statique, sur l'état de l'équipement (avec l'IA). |
 | | 2 | J'ai déplacé `config.php` dans `config/`, complété `app/autoload.php` et `public/index.php`, puis écrit `essai.php`. L'IA a corrigé `init.php`, le préfixe du chargeur et les `require` de `essai.php`. | `php init.php` échouait (`src/config.php` introuvable) et je ne comprenais pas comment le chargeur trouve les classes. | `init.php` charge `config/config.php` et l'autoload ; préfixe `App\` ; explication du chargeur par l'IA. |
 | | 3 | J'ai commencé `Request`, `Router` et `Controller`. L'IA m'a aider à faire la partie 3 à ma demande : classes, contrôleurs, modèle `Pret`, routes, vues déplacées dans `app/Views/`, `src/` et `templates/` supprimés. | | |
-| | 4 | | | |
+| | 4 | J'ai commencé `tests/modeles.php` (fichier temporaire, connexion, `verifier`). L'IA a ensuite écrit le script à ma demande, et modifié `config/config.php` et `app/Core/Database.php`. | Ma version ouvrait une connexion à part : les modèles auraient utilisé la vraie base. | `define('DB_FILE', …)` avant la configuration (avec l'IA). |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -58,7 +58,7 @@ this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les parties qui sont impossible à etst sont ceux du Controleurs et du routeur. Les vues aussi (HTML)
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -70,7 +70,7 @@ this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
+| Nombre de vérifications écrites et nombre réussies | 11 écrites, 11 réussies (lancé par l'IA) | Oui (au moins 8) |
 | `grep -rn "Database" app/Controllers app/Views` | | |
 | `grep -rnE "echo|<html|<div" app/Models` | | |
 | `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
@@ -122,6 +122,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 C'est dans les models qu'on mets les regles et les SQL , les Vues pour le html , et Controleurs pour lier les 2. 
 Autoload , route , helpers , servent à lister les adresses , charger les classes et aider à l'affichage. 
 
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 4, niveau 2 (semi-guidé). Script écrit par l'IA à ma demande.
+- **Essai seul avant le prompt (durée, résultat)** : 11 minutes : fichier temporaire, connexion PDO et fonction `verifier` commencées, sans vérification.
+- **Prompt envoyé** : « Écris-moi maintenant les tests à faire pour la partie 4 car j'ai déjà écrit pendant 11 minutes le fichier temporaire la creation de la base et aussi la fonction verifier »
+- **Réponse retenue (résumé)** : script avec 11 vérifications sur une base temporaire ; `DB_FILE` redéfinissable dans `config.php` ; `Database::fermer()`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : 11 `OK` et code de sortie 0, vraie base inchangée, code de sortie 1 sur une copie avec une règle cassée.
+- **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

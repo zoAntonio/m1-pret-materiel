@@ -18,4 +18,10 @@ class Database
 
         return self::$pdo;
     }
+
+    // Ferme la connexion (les tests doivent ensuite supprimer le fichier)
+    public static function fermer(): void
+    {
+        self::$pdo = null;
+    }
 }
