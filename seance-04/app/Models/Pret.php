@@ -7,6 +7,8 @@ use Exception;
 
 class Pret
 {
+    private const DUREE_MAX_JOURS = 14;
+
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE id = :id');
@@ -51,8 +53,13 @@ class Pret
             $erreurs[] = 'La date de retour prévue n\'est pas valide.';
         }
 
-        if (self::dateValide($date_sortie) && self::dateValide($date_retour) && $date_retour < $date_sortie) {
-            $erreurs[] = 'Le retour prévu ne peut pas être antérieur à la date de sortie.';
+        // Ces deux règles n'ont de sens que si les deux dates sont correctes
+        if (self::dateValide($date_sortie) && self::dateValide($date_retour)) {
+            if ($date_retour < $date_sortie) {
+                $erreurs[] = 'Le retour prévu ne peut pas être antérieur à la date de sortie.';
+            } elseif ((new DateTime($date_sortie))->diff(new DateTime($date_retour))->days > self::DUREE_MAX_JOURS) {
+                $erreurs[] = 'Un prêt ne peut pas dépasser ' . self::DUREE_MAX_JOURS . ' jours.';
+            }
         }
 
         // L'équipement existe-t-il et est-il vraiment disponible? (le champ peut être modifié)

@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | | 2 | J'ai déplacé `config.php` dans `config/`, complété `app/autoload.php` et `public/index.php`, puis écrit `essai.php`. L'IA a corrigé `init.php`, le préfixe du chargeur et les `require` de `essai.php`. | `php init.php` échouait (`src/config.php` introuvable) et je ne comprenais pas comment le chargeur trouve les classes. | `init.php` charge `config/config.php` et l'autoload ; préfixe `App\` ; explication du chargeur par l'IA. |
 | | 3 | J'ai commencé `Request`, `Router` et `Controller`. L'IA m'a aider à faire la partie 3 à ma demande : classes, contrôleurs, modèle `Pret`, routes, vues déplacées dans `app/Views/`, `src/` et `templates/` supprimés. | | |
 | | 4 | J'ai commencé `tests/modeles.php` (fichier temporaire, connexion, `verifier`). L'IA a ensuite écrit le script à ma demande, et modifié `config/config.php` et `app/Core/Database.php`. | Ma version ouvrait une connexion à part : les modèles auraient utilisé la vraie base. | `define('DB_FILE', …)` avant la configuration (avec l'IA). |
-| | 5 | | | |
+| | 5 | L'IA a ajouté à ma demande la règle des 14 jours et deux tests, puis lancé l'audit avec `grep`. | La commande `grep` du TP pour `$_GET` et `$_POST` ne peut rien trouver. | Guillemets simples autour du motif (avec l'IA). |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -70,18 +70,18 @@ this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | 11 écrites, 11 réussies (lancé par l'IA) | Oui (au moins 8) |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 13 écrites, 13 réussies (lancé par l'IA) | Oui (au moins 8) |
+| `grep -rn "Database" app/Controllers app/Views` | Rien (lancé par l'IA) | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Rien  | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Rien. Mais entre guillemets doubles la commande ne trouve jamais rien ; relancée avec des guillemets simples : rien aussi | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Mêmes codes qu'à la séance 3  | Oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : 1 fichier pour la règle, `app/Models/Pret.php`. `tests/modeles.php` a aussi reçu deux vérifications (14 jours acceptés, 15 refusés).
+- **Même modification dans la séance 2 : fichiers concernés** : 1 fichier, `seance-02/formulaire.php`, où la validation est mêlée à la lecture du formulaire, au SQL et au HTML.
 - **Conclusion sur la séparation des responsabilités** :
 
 ---
@@ -125,13 +125,23 @@ Autoload , route , helpers , servent à lister les adresses , charger les classe
 
 ### Échange n° 4
 
-- **Partie / niveau** : partie 4, niveau 2 (semi-guidé). Script écrit par l'IA à ma demande.
+- **Partie / niveau** : partie 4, niveau 2 (semi-guidé). Script écrit par l'IA à ma demande. (duree : 24 min)
 - **Essai seul avant le prompt (durée, résultat)** : 11 minutes : fichier temporaire, connexion PDO et fonction `verifier` commencées, sans vérification.
 - **Prompt envoyé** : « Écris-moi maintenant les tests à faire pour la partie 4 car j'ai déjà écrit pendant 11 minutes le fichier temporaire la creation de la base et aussi la fonction verifier »
 - **Réponse retenue (résumé)** : script avec 11 vérifications sur une base temporaire ; `DB_FILE` redéfinissable dans `config.php` ; `Database::fermer()`.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : 11 `OK` et code de sortie 0, vraie base inchangée, code de sortie 1 sur une copie avec une règle cassée.
 - **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 5, niveau 2 (semi-guidé). 
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « Aide moi à implémenter la partie 5. »
+- **Réponse retenue (résumé)** : règle des 14 jours dans `Pret::valider()`, deux vérifications de plus, audit des dépendances.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : par l'IA : 13 `OK`, trois audits sans résultat, commande `grep` contrôlée sur `Request.php`.
+- **Apprentissage (une phrase, avec vos mots)** : Grace à ce systeme de rangement , on gagne du temps à faire rajouter des modification.  
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

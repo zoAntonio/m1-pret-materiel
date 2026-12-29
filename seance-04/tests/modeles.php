@@ -1,6 +1,4 @@
 <?php
-// Tests des modèles sans navigateur : php tests/modeles.php
-
 // La base temporaire doit être choisie AVANT la configuration
 $temp_file = tempnam(sys_get_temp_dir(), 'ModelsTest');
 define('DB_FILE', $temp_file);
@@ -58,6 +56,13 @@ try {
     verifier(
         Pret::valider(['equipement_id' => 2] + $valide) === ['L\'équipement sélectionné n\'est pas disponible.'],
         'valider : équipement déjà prêté'
+    );
+
+    // Durée maximale : du 4 au 18 janvier = 14 jours, au 19 = 15 jours
+    verifier(Pret::valider(['date_retour' => '2027-01-18'] + $valide) === [], 'valider : 14 jours acceptés');
+    verifier(
+        Pret::valider(['date_retour' => '2027-01-19'] + $valide) === ['Un prêt ne peut pas dépasser 14 jours.'],
+        'valider : 15 jours refusés'
     );
 
     // Prêt puis retour
