@@ -75,14 +75,14 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 
 | Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
 |---|---|---|---|
-| Lecture de la méthode et du chemin | | | |
-| Correspondance des routes | | | |
-| Paramètres d'URL | | | |
-| Lecture de GET et POST | | | |
-| Rendu des vues | | | |
-| Réponses 404 et 405 | | | |
-| Redirection | | | |
-| Chargement des classes | | | |
+| Lecture de la méthode et du chemin | `Request::methode()` et `Request::chemin()` | Faite par Flight ; chemin lu avec `Flight::request()->url` pour le menu | 11 |
+| Correspondance des routes | Table de routes et boucle `Router::repartir()` | `Flight::route()` | 25 |
+| Paramètres d'URL | `construire_motif()` et conversion par `intval` | `@id:[0-9]+` ; paramètre reçu en `string`, converti avec `(int)` | 13 |
+| Lecture de GET et POST | `Request::get()`, `post()` et `nettoyer()` | `Flight::request()->query` et `->data` ; nettoyage gardé dans `texte()` | 10 |
+| Rendu des vues | `Controller::vue()` avec `ob_start()` et `require` | `Flight::render()` appelé deux fois dans `afficher()` | 5 |
+| Réponses 404 et 405 | Fin de `repartir()` et `Controller::erreur()` | 404 par `Flight::map('notFound')` et `erreur()` ; 405 géré par Flight | 5 |
+| Redirection | `Controller::rediriger()` avec `header()` (302) | `Flight::redirect()` (303) | 5 |
+| Chargement des classes | `app/autoload.php` avec `spl_autoload_register` | PSR-4 de Composer, déclaré dans `composer.json` | 11 |
 
 **Conclusion** (fonctions prises en charge par le micro-framework, éléments restant à votre charge) :
 
@@ -110,8 +110,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** : Partie 2, niveau 1 (guidé) ; règles du niveau non suivies, faute de temps
-- **Essai seul avant le prompt (durée, résultat)** :
+- **Partie / niveau** : Partie 2, niveau 1 (guidé) ; 
+- **Essai seul avant le prompt (durée, résultat)** : 18h43 (16 min)  
 - **Prompt envoyé** : « Aide moi à faire fonctionner le code que j'ai mis en place.  »
 - **Réponse retenue (résumé)** : l'IA a écrit le code : les six routes Flight et `notFound` dans `config/routes.php`, les contrôleurs sans héritage, les fonctions `texte`, `afficher` et `erreur` dans `helpers.php`, suppression de `Router.php`, `Request.php` et `Controller.php`, remplacement de `Flight::run()` par `Flight::start()`. Une partie de la partie 3 est donc aussi faite par l'IA.
 - **Réponse rejetée ou modifiée, avec la raison** :
