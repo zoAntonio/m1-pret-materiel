@@ -43,7 +43,7 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : Le composer.lock contient la version exacte de chaque paquet installé avec les endroits où les telecharger. C'est grace à lui qu'on peut savoir la version qu'accepte notre systeme. C'est pour que tout le monde aussi installe la meme version. La difference entre composer install et composer update , composer install installe les versions notees dans le lock. Composer update cherche les versions les plus recentes permises par composer.json. 
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
