@@ -47,7 +47,7 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : Flight. Avec int $id , le message obtenu est ypeError: Demo::voir(): Argument #1 ($n) must be of type int, string given, called. Une URL est du texte donc Flight transmet "2" et non 2. 
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
