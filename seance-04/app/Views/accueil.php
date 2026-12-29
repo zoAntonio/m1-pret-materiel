@@ -5,11 +5,11 @@
 
   <div class="card-body container my-4">
     <div class="row">
-      <?php foreach ($stats as $st): ?>
+      <?php foreach ($stats as $etat => $nb): ?>
         <div class="col-auto">
           <div class="card text-center" style="width: 18rem;">
-            <h3><?= e($st['etat']) ?></h3>
-            <p><span class="badge bg-primary"><?= e((string) $st['nb']) ?></span> équipements</p>
+            <h3><?= e($etat) ?></h3>
+            <p><span class="badge bg-primary"><?= e((string) $nb) ?></span> équipements</p>
           </div>
         </div>
       <?php endforeach; ?>
