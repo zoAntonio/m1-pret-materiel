@@ -60,12 +60,12 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
 | `php tests/modeles.php` (nombre de vérifications réussies) | 14 vérifications réussies après la partie 1 | Oui |
-| `GET /` | | |
-| `GET /equipements` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| Code HTTP d'une redirection, comparé à la séance 4 | | |
-| Recherche de `$_GET`, `$_POST`, `$_SERVER` dans les contrôleurs | | |
+| `GET /` | 200, page d’accueil | Oui |
+| `GET /equipements` | 200, liste | Oui |
+| `GET /equipements/2` | 200, détail | Oui |
+| `GET /equipements/abc` | 404, page d’erreur | Oui |
+| Code HTTP d’une redirection, comparé à la séance 4 | 303 avec Flight ; 302 à la séance 4 (`header('Location: …')`) | Différent |
+| Recherche de `$_GET`, `$_POST`, `$_SERVER` dans les contrôleurs | Aucune occurrence | Oui |
 
 ---
 
@@ -107,6 +107,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : Re-ecrit le chemin pour mener vers le vendor. 
 - **Apprentissage (une phrase, avec vos mots)** : composer install permet d'installer la bonne version qui est partager. composer update mets à jour notre composer selon la version dans composer lock. et aussi la limite afficher dans composer.json
+
+### Échange n° 2
+
+- **Partie / niveau** : Partie 2, niveau 1 (guidé) ; règles du niveau non suivies, faute de temps
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « Aide moi à faire fonctionner le code que j'ai mis en place.  »
+- **Réponse retenue (résumé)** : l'IA a écrit le code : les six routes Flight et `notFound` dans `config/routes.php`, les contrôleurs sans héritage, les fonctions `texte`, `afficher` et `erreur` dans `helpers.php`, suppression de `Router.php`, `Request.php` et `Controller.php`, remplacement de `Flight::run()` par `Flight::start()`. Une partie de la partie 3 est donc aussi faite par l'IA.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : par l'IA, requêtes `curl` sur une copie du projet et `php tests/modeles.php`
+- **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

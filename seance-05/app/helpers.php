@@ -29,3 +29,28 @@ function url(string $chemin = '/'): string
 {
     return $chemin;
 }
+
+// Valeur reçue d'un formulaire ou de l'URL, nettoyée (un tableau devient une chaîne vide)
+function texte(mixed $valeur): string
+{
+    return is_string($valeur) ? trim($valeur) : '';
+}
+
+// Rend la vue dans la variable $contenu, puis l'insère dans la mise en page
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', [
+        'titre'  => ($titre !== '' ? $titre . ' | ' : '') . NOM_APPLICATION,
+        'chemin' => parse_url(Flight::request()->url, PHP_URL_PATH) ?: '/',
+    ]);
+}
+
+// Affiche la page d'erreur avec son code HTTP et arrête le traitement
+function erreur(int $code, string $message): never
+{
+    ob_start();
+    afficher('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
+    Flight::halt($code, ob_get_clean());
+    exit;
+}
