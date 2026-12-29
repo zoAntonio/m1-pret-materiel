@@ -5,10 +5,10 @@
 | **Numéro ETU** | 2772 |
 | **Nom et prénom** | RANDRIANANDRIANINA Zo Heriniaina Antonio |
 | **Date** | 28/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 2h50 |
 | **Dépôt public** | https://github.com/zoAntonio/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 6d22f3e |
 | **Système et version de PHP** | Windows 11, PHP 8.2.12 |
 
 ---
@@ -153,6 +153,7 @@ Autoload , route , helpers , servent à lister les adresses , charger les classe
 - **Vérification effectuée (documentation, test, relecture du code)** : par l'IA : 882 combinaisons avec les mêmes messages avant et après, 14 `OK`.
 - **Apprentissage (une phrase, avec vos mots)** : La reutilisation de Validateur facilite grave la lecture du code et aussi sa reutilisation. 
 
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -185,60 +186,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Modele : lit et ecrit les donnees , il sert à mettre en oeuvre les regles. Vue : affiche les donnees recuperer dans modele en HTML. Controleur recoit la demande et prends les data depuis le modele et choisit la vue. 
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Un modele ne connait pas le HTML ni la requete du web , une vue n'accede jamais à la base de donnees donc il est indispensable d'utiliser le model et la vue à travers un controleur. 
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le charger automatique autoload c'est PHP l'appelle quand on utilise une classe pas encore chargee , ça minimise les require un par un qui font que ralonger le code. 
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Tester un modele sans navigateur permet d'etre rapide et automatique et repetable. On y verifie directement certaines regles , sur une bdd temporaires sans toucher aux vrais donnees. 
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> La methode static on l'appelle sur la classe sans creer l'objet. (Database::connexion()); Methode d'instance : on l'appelle sur un objet et elle utilise this. ($request->chemin())
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Le routeur est ecrits à la main , c'est à nous de le corriger et de le faire evoluer. Il manque encore des protections. 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : la séparation entre modèle, vue et contrôleur. Pour ajouter la règle des 14 jours, je n'ai eu à modifier que le modèle `Pret.php` (plus les tests).
+- **Une notion encore floue** : le routeur, surtout comment il transforme une adresse comme `/equipements/{id}` et choisit le bon contrôleur.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `seance-04/app/Core/Router.php`, ligne 46 (la fonction fléchée qui construit l'expression régulière).
+- **Part du travail assistée par l'IA** (estimation en %) : environ 70 %. J'ai commencé les premières parties moi-même, et l'IA a écrit une grande partie du code des parties 3 à 6.
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. Le routeur (`Router.php`).
+  2. Le chargeur automatique (`autoload.php`), que Composer peut fournir.
+  3. La validation des formulaires (`Validateur.php`).
+- **Question à poser en début de séance 5** : si une bibliothèque fait le routage et le chargement automatique, qu'est-ce qu'il nous reste à écrire nous-mêmes ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | x | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | x |
+| Écrire un test automatisé simple | ☐ | x | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
 - [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] Sources placées dans `seance-04/`, commits poussés
+- [x] Tag `seance-04` créé et poussé
