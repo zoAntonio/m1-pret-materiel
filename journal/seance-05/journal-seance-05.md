@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | | | | |
+| 18h10 | 1 (17 min) | Section `autoload` PSR-4 dans `composer.json`, `composer dump-autoload`, suppression de `app/autoload.php`, inclusion de `vendor/autoload.php` dans `public/index.php`, `init.php` et `tests/modeles.php`, ajout de `vendor/` au `.gitignore` | Clé vide et virgule en trop dans `composer.json` ; mauvais chemin vers `vendor/autoload.php` dans `public/index.php` et `init.php` | Clé `psr-4` et virgule retirée ; chemin remplacé par `__DIR__ . '/../vendor/autoload.php'` dans `index.php` et `__DIR__ . '/vendor/autoload.php'` dans `init.php` |
 
 ### Questions posées par le TP
 
@@ -59,7 +59,7 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `php tests/modeles.php` (nombre de vérifications réussies) | | |
+| `php tests/modeles.php` (nombre de vérifications réussies) | 14 vérifications réussies après la partie 1 | Oui |
 | `GET /` | | |
 | `GET /equipements` | | |
 | `GET /equipements/2` | | |
@@ -100,13 +100,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 1, niveau 1 (guidé)
+- **Essai seul avant le prompt (durée, résultat)** : j'ai commencé à 18h10 , 17 min 
+- **Prompt envoyé** : « Que devrais je mettre ici. » 
+- **Réponse retenue (résumé)** : la clé est `psr-4` et la virgule finale est à retirer ; `composer.lock` fige les versions exactes et se versionne pour installer les mêmes partout ; `install` suit le lock, `update` cherche des versions plus récentes et le réécrit. L'IA a aussi signalé le mauvais chemin vers `vendor/autoload.php`.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Re-ecrit le chemin pour mener vers le vendor. 
+- **Apprentissage (une phrase, avec vos mots)** : composer install permet d'installer la bonne version qui est partager. composer update mets à jour notre composer selon la version dans composer lock. et aussi la limite afficher dans composer.json
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -118,7 +118,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `PHP Fatal error: Uncaught Error: Failed opening required 'D:\ITU\M1\projets\m1-pret-materiel\seance-05\config/../../vendor/autoload.php' (include_path='C:\xampp\php\PEAR') in D:\ITU\M1\projets\m1-pret-materiel\seance-05\public\index.php:3` | `RACINE` désigne déjà `seance-05/`, donc `RACINE . '/../vendor'` remonte un niveau trop haut | `require __DIR__ . '/../vendor/autoload.php';` | Vérifier de quel dossier part le chemin ; tester l'application, pas seulement `tests/modeles.php` |
 
 ---
 
