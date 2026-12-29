@@ -65,6 +65,9 @@ try {
         'valider : 15 jours refusés'
     );
 
+    $vide = ['emprunteur' => '', 'email' => '', 'date_sortie' => '', 'date_retour' => ''] + $valide;
+    verifier(count(Pret::valider($vide)) === 4, 'valider : formulaire vide, une erreur par champ obligatoire');
+
     // Prêt puis retour
     Pret::enregistrer($valide);
     verifier(Equipement::trouver(1)['etat'] === 'Prêté', 'enregistrer : l\'équipement passe à « Prêté »');

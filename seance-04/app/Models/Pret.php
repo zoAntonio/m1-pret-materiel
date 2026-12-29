@@ -2,6 +2,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\Validateur;
 use DateTime;
 use Exception;
 
@@ -27,34 +28,22 @@ class Pret
     // Renvoie la liste des erreurs (vide si les valeurs sont valides)
     public static function valider(array $valeurs): array
     {
-        $erreurs = [];
         $date_sortie = $valeurs['date_sortie'];
         $date_retour = $valeurs['date_retour'];
 
-        if ($valeurs['emprunteur'] === '') {
-            $erreurs[] = 'Le nom de l\'emprunteur est obligatoire.';
-        }
-
-        if ($valeurs['email'] === '') {
-            $erreurs[] = 'L\'e-mail est obligatoire.';
-        } elseif (!filter_var($valeurs['email'], FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = 'L\'e-mail n\'est pas valide.';
-        }
-
-        if ($date_sortie === '') {
-            $erreurs[] = 'La date de sortie est obligatoire.';
-        } elseif (!self::dateValide($date_sortie)) {
-            $erreurs[] = 'La date de sortie n\'est pas valide.';
-        }
-
-        if ($date_retour === '') {
-            $erreurs[] = 'La date de retour prévue est obligatoire.';
-        } elseif (!self::dateValide($date_retour)) {
-            $erreurs[] = 'La date de retour prévue n\'est pas valide.';
-        }
+        // Contrôles simples de chaque champ
+        $erreurs = (new Validateur())
+            ->obligatoire($valeurs['emprunteur'], 'Le nom de l\'emprunteur')
+            ->obligatoire($valeurs['email'], 'L\'e-mail')
+            ->email($valeurs['email'], 'L\'e-mail')
+            ->obligatoire($date_sortie, 'La date de sortie')
+            ->date($date_sortie, 'La date de sortie')
+            ->obligatoire($date_retour, 'La date de retour prévue')
+            ->date($date_retour, 'La date de retour prévue')
+            ->erreurs();
 
         // Ces deux règles n'ont de sens que si les deux dates sont correctes
-        if (self::dateValide($date_sortie) && self::dateValide($date_retour)) {
+        if (Validateur::estDate($date_sortie) && Validateur::estDate($date_retour)) {
             if ($date_retour < $date_sortie) {
                 $erreurs[] = 'Le retour prévu ne peut pas être antérieur à la date de sortie.';
             } elseif ((new DateTime($date_sortie))->diff(new DateTime($date_retour))->days > self::DUREE_MAX_JOURS) {
@@ -116,12 +105,5 @@ class Pret
             $pdo->rollBack();
             throw $ex;
         }
-    }
-
-    // Vrai si $date est au format AAAA-MM-JJ et existe vraiment
-    private static function dateValide(string $date): bool
-    {
-        $d = DateTime::createFromFormat('Y-m-d', $date);
-        return $d !== false && $d->format('Y-m-d') === $date;
     }
 }

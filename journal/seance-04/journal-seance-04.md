@@ -37,8 +37,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | | 2 | J'ai déplacé `config.php` dans `config/`, complété `app/autoload.php` et `public/index.php`, puis écrit `essai.php`. L'IA a corrigé `init.php`, le préfixe du chargeur et les `require` de `essai.php`. | `php init.php` échouait (`src/config.php` introuvable) et je ne comprenais pas comment le chargeur trouve les classes. | `init.php` charge `config/config.php` et l'autoload ; préfixe `App\` ; explication du chargeur par l'IA. |
 | | 3 | J'ai commencé `Request`, `Router` et `Controller`. L'IA m'a aider à faire la partie 3 à ma demande : classes, contrôleurs, modèle `Pret`, routes, vues déplacées dans `app/Views/`, `src/` et `templates/` supprimés. | | |
 | | 4 | J'ai commencé `tests/modeles.php` (fichier temporaire, connexion, `verifier`). L'IA a ensuite écrit le script à ma demande, et modifié `config/config.php` et `app/Core/Database.php`. | Ma version ouvrait une connexion à part : les modèles auraient utilisé la vraie base. | `define('DB_FILE', …)` avant la configuration (avec l'IA). |
-| | 5 | L'IA a ajouté à ma demande la règle des 14 jours et deux tests, puis lancé l'audit avec `grep`. | La commande `grep` du TP pour `$_GET` et `$_POST` ne peut rien trouver. | Guillemets simples autour du motif (avec l'IA). |
-| | 6 | | | |
+| | 5 | J'ai demandé à l'IA de m'aider dans ma demande la règle des 14 jours et deux tests, puis lancé l'audit avec `grep`. | La commande `grep` du TP pour `$_GET` et `$_POST` ne peut rien trouver. | Guillemets simples autour du motif (avec l'IA). |
+| | 6 | J'ai demandé à l'IA de me creer le validateur le défi A : `app/Core/Validateur.php`, j'ai ensuite implementé et utilisé dans `Pret::valider()`, et un test de plus. | | |
 
 ### Questions posées par le TP
 
@@ -62,7 +62,7 @@ this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Pour que la regle soit implementer , il a fallu modifier que Pret.php. Pour la seance 2 , il fallait modifier le formulaire.php avec le HTML et SQL , ici on ne rajoute qu'une nouvelle condition dans la fonction valider pour que tous soit fait.
 
 ---
 
@@ -70,7 +70,7 @@ this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | 13 écrites, 13 réussies (lancé par l'IA) | Oui (au moins 8) |
+| Nombre de vérifications écrites et nombre réussies | 14 écrites, 14 réussies (lancé par l'IA) | Oui (au moins 8) |
 | `grep -rn "Database" app/Controllers app/Views` | Rien (lancé par l'IA) | Oui |
 | `grep -rnE "echo|<html|<div" app/Models` | Rien  | Oui |
 | `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Rien. Mais entre guillemets doubles la commande ne trouve jamais rien ; relancée avec des guillemets simples : rien aussi | Oui |
@@ -143,6 +143,16 @@ Autoload , route , helpers , servent à lister les adresses , charger les classe
 - **Vérification effectuée (documentation, test, relecture du code)** : par l'IA : 13 `OK`, trois audits sans résultat, commande `grep` contrôlée sur `Request.php`.
 - **Apprentissage (une phrase, avec vos mots)** : Grace à ce systeme de rangement , on gagne du temps à faire rajouter des modification.  
 
+### Échange n° 6
+
+- **Partie / niveau** : partie 6, niveau 3 (défi A). Brouillon écrit par l'IA à ma demande.
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « Aide moi pour la partie 6 défi A, en m'orientant »
+- **Réponse retenue (résumé)** : classe `Validateur` réutilisable ; les règles propres au prêt restent dans `Pret`.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : par l'IA : 882 combinaisons avec les mêmes messages avant et après, 14 `OK`.
+- **Apprentissage (une phrase, avec vos mots)** : La reutilisation de Validateur facilite grave la lecture du code et aussi sa reutilisation. 
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -164,9 +174,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
+- **Défi choisi** (A, B, C ou D) : A, classe de validation.
+- **Démarche suivie** : brouillon généré par l'IA. Messages de `valider()` enregistrés avant la modification, puis comparés après.
+- **Résultat** (captures dans `journal/seance-04/captures/`) : `App\Core\Validateur` (règles `obligatoire`, `email`, `date`) utilisé par `Pret::valider()` ; messages identiques sur 882 combinaisons, 14 tests réussis (lancés par l'IA).
 - **Limites constatées** :
 
 ---
