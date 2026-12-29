@@ -1,4 +1,3 @@
-<?php $chemin = chemin_courant(); ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

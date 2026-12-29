@@ -6,10 +6,6 @@
     </div>
     <div class="col-auto"><button type="submit" class="btn btn-primary">Rechercher</button></div>
   </form>
-  <p class="small text-body-secondary">Requête exécutée : <code><?= e($sql_execute) ?></code></p>
-  <?php if ($erreur_sql !== ''): ?>
-    <div class="alert alert-danger">Erreur SQL : <?= e($erreur_sql) ?></div>
-  <?php endif; ?>
   <div class="table-responsive">
     <table class="table table-striped table-hover align-middle">
       <thead>

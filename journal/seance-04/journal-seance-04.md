@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | | 1 | J'ai complété `app/Core/Database.php` et commencé `app/Models/Equipement.php` (`trouver`, puis les autres méthodes). L'IA a corrigé et terminé `tous`, `disponibles`, `estDisponible` et `decompte` à ma demande. | `tous` levait un `TypeError` (`query()` ne prend pas de paramètres) ; `estDisponible` utilisait `$this->id` et une colonne qui n'existe pas. | Requête préparée (`prepare` puis `execute`) pour la recherche ; `estDisponible(int $id)` statique, sur l'état de l'équipement (avec l'IA). |
 | | 2 | J'ai déplacé `config.php` dans `config/`, complété `app/autoload.php` et `public/index.php`, puis écrit `essai.php`. L'IA a corrigé `init.php`, le préfixe du chargeur et les `require` de `essai.php`. | `php init.php` échouait (`src/config.php` introuvable) et je ne comprenais pas comment le chargeur trouve les classes. | `init.php` charge `config/config.php` et l'autoload ; préfixe `App\` ; explication du chargeur par l'IA. |
-| | 3 | | | |
+| | 3 | J'ai commencé `Request`, `Router` et `Controller`. L'IA m'a aider à faire la partie 3 à ma demande : classes, contrôleurs, modèle `Pret`, routes, vues déplacées dans `app/Views/`, `src/` et `templates/` supprimés. | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -54,7 +54,7 @@ this: est utiliser pour les objet pour acceder à leurs proprietes et methodes d
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La methode erreur() est public car le routeur doit l'appeler. Si aucune route ne correspond à la demande ou qu'une requete est mauvaise , alors aucun controleur n'a ete choisi pour ça; Le routeur cree donc un controller pour pouvoir rediriger et appeler la vue() , php protege ces fonctions donc il est indispensable d'avoir un controleur pour ca. Seul les controleurs s'en servent. 
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -102,13 +102,26 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** : partie 2, niveau 1 (guidé). Correction faite par l'IA à ma demande, hors méthode.
+- **Partie / niveau** : partie 2, niveau 1 (guidé). Correction faite par l'IA à ma demande
 - **Essai seul avant le prompt (durée, résultat)** : essai fait 15min , durée non notée : `config.php` déplacé, chargeur et `essai.php` écrits ; `php init.php` échouait.
 - **Prompt envoyé** : j'ai envoyé le message d'erreur et demandé de corriger ce que j'avais modifié, avec une note sur ce qui n'avait pas fonctionné ; puis demandé la réponse à la question sur le chargeur.
 - **Réponse retenue (résumé)** : correction de `init.php`, du préfixe du chargeur et des `require` de `essai.php` ; explication du chargeur. Ma réponse à la question de la partie 2 reprend cette explication.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : `php init.php` puis `php essai.php` lancés par l'IA : 4 équipements affichés.
 - **Apprentissage (une phrase, avec vos mots)** : autoload nous permet d'eviter de faire des include a tous moments et de charger en une seule fois les objets que l'on utilise. Et aussi pouvoir faciliter la recherce de l'emplacement du fichier grace à son formattage. 
+
+### Échange n° 3
+
+- **Partie / niveau** : partie 3, niveau 2 (semi-guidé). Partie faite par l'IA à ma demande. Duree de la partie (52 min)
+- **Essai seul avant le prompt (durée, résultat)** : 18 minutes
+- **Prompt envoyé** : « Guide moi pour la partie 3 et donne-moi l'explication de chaque chose que l'on va faire, à chaque modification. » (avant cela : explication du cahier des charges, puis de la différence entre méthode et fonction).
+- **Réponse retenue (résumé)** : `Request`, `Controller`, `Router`, les trois contrôleurs, le modèle `Pret` et la table des routes ; aides d'affichage dans `app/helpers.php` ; vues déplacées, avec `layout.php`, `accueil.php` et `liste.php` adaptées.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : par l'IA, sur des copies du projet : 18 requêtes comparées à la séance 3 (mêmes codes HTTP et redirections) et recherche de SQL, HTML et `$_GET`/`$_POST` mal placés (aucun résultat).
+- **Apprentissage (une phrase, avec vos mots)** : Dans Core on a les outils de base : Request qui permet de lire ce que le visiteur envoie. Router qui permet d'aller dans l'adresse. Controller qui redirige alimente les vues et organise les erreurs. Database pour ouvrir une connexion. 
+C'est dans les models qu'on mets les regles et les SQL , les Vues pour le html , et Controleurs pour lier les 2. 
+Autoload , route , helpers , servent à lister les adresses , charger les classes et aider à l'affichage. 
+
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

@@ -1,7 +1,13 @@
 <?php
 namespace App\Controllers;
 
-class AccueilController
+use App\Core\Controller;
+use App\Models\Equipement;
+
+class AccueilController extends Controller
 {
-    // À écrire : partie 3
+    public function index(): void
+    {
+        $this->vue('accueil', ['stats' => Equipement::decompte()], 'Accueil');
+    }
 }
