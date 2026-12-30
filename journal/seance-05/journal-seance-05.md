@@ -38,6 +38,11 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 18h10 | 1 (17 min) | Section `autoload` PSR-4 dans `composer.json`, `composer dump-autoload`, suppression de `app/autoload.php`, inclusion de `vendor/autoload.php` dans `public/index.php`, `init.php` et `tests/modeles.php`, ajout de `vendor/` au `.gitignore` | Clé vide et virgule en trop dans `composer.json` ; mauvais chemin vers `vendor/autoload.php` dans `public/index.php` et `init.php` | Clé `psr-4` et virgule retirée ; chemin remplacé par `__DIR__ . '/../vendor/autoload.php'` dans `index.php` et `__DIR__ . '/vendor/autoload.php'` dans `init.php` |
+| 18h43 | 2 (16 min) | Routes Flight, contrôleurs sans héritage, fonctions d'aide, suppression de `Router`, `Request` et `Controller` (avec l'IA) | `Flight::run()` n'existe pas : « run must be a mapped method » | `Flight::start()` |
+| | 3 | Les six routes, `query` et `data`, `afficher`, `erreur`, `notFound`, redirection (avec l'IA) | | |
+| | 4 | Tableau de comparaison et conclusion (avec l'IA) | | |
+| | 5 | Lecture de `Route.php` et `Engine.php`, essais du 405 et de la redirection (avec l'IA) | | |
+| | 6 (défi A) | API JSON des équipements (avec l'IA) | | |
 
 ### Questions posées par le TP
 
@@ -48,10 +53,12 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
 > Réponse : Flight. Avec int $id , le message obtenu est ypeError: Demo::voir(): Argument #1 ($n) must be of type int, string given, called. Une URL est du texte donc Flight transmet "2" et non 2. 
+>
+> Message exact dans l'application (chemins raccourcis) : `Uncaught TypeError: App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in ...\flight\core\Dispatcher.php on line 344 and defined in ...\app\Controllers\EquipementController.php:18`
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Sur une mauvaise méthode, mon routeur de la séance 4 affichait ma page d'erreur 405 dans la mise en page. Flight renvoie aussi 405, mais en texte brut (« Method Not Allowed. Allowed Methods are: POST, OPTIONS ») avec l'en-tête `Allow`. La redirection passe aussi de 302 à 303. La lecture du code montre ce qui se passe réellement (où le code HTTP est choisi, quelle expression régulière est construite), y compris les détails que la documentation ne précise pas forcément.
 
 ---
 
@@ -59,7 +66,7 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `php tests/modeles.php` (nombre de vérifications réussies) | 14 vérifications réussies après la partie 1 | Oui |
+| `php tests/modeles.php` (nombre de vérifications réussies) | 14 vérifications réussies après la partie 1, et de nouveau après la partie 6 | Oui |
 | `GET /` | 200, page d’accueil | Oui |
 | `GET /equipements` | 200, liste | Oui |
 | `GET /equipements/2` | 200, détail | Oui |
@@ -84,13 +91,13 @@ Rappelez les trois éléments de code écrits à la main notés à la fin de la 
 | Redirection | `Controller::rediriger()` avec `header()` (302) | `Flight::redirect()` (303) | 5 |
 | Chargement des classes | `app/autoload.php` avec `spl_autoload_register` | PSR-4 de Composer, déclaré dans `composer.json` | 11 |
 
-**Conclusion** (fonctions prises en charge par le micro-framework, éléments restant à votre charge) :
+**Conclusion** (fonctions prises en charge par le micro-framework, éléments restant à votre charge) : Flight prend en charge le routage, la lecture de la requête, le rendu des vues, les codes 404 et 405 et la redirection ; Composer prend en charge le chargement des classes. Restent à ma charge les modèles et la base de données, la validation, les gabarits, l'échappement de l'affichage et les règles de gestion.
 
 ### Expérience de la partie 5
 
-- **Comment Flight transforme `@id:[0-9]+` en expression régulière** (fichier, ligne) :
-- **Code observé pour `GET /prets/3/retour`, et endroit du code source qui le décide** :
-- **Code HTTP par défaut d'une redirection, et endroit du code source** :
+- **Comment Flight transforme `@id:[0-9]+` en expression régulière** (fichier, ligne) : `vendor/flightphp/core/flight/net/Route.php`, méthode `matchUrl()`, lignes 151 à 162 : `preg_replace_callback` remplace `@id:[0-9]+` par le groupe nommé `(?P<id>[0-9]+)`. Sans motif, c'est `[^/\?]+`.
+- **Code observé pour `GET /prets/3/retour`, et endroit du code source qui le décide** : `405 Method Not Allowed`, avec l'en-tête `Allow: POST, OPTIONS`. `Engine.php` détecte que l'adresse correspond mais pas la méthode (vers la ligne 701), puis `_methodNotFound()` envoie le 405 (vers la ligne 917).
+- **Code HTTP par défaut d'une redirection, et endroit du code source** : 303, valeur par défaut du paramètre `$code` de `_redirect()` dans `Engine.php`, ligne 928.
 
 ---
 
@@ -118,6 +125,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : par l'IA, requêtes `curl` sur une copie du projet et `php tests/modeles.php`
 - **Apprentissage (une phrase, avec vos mots)** :
 
+### Échange n° 4
+
+- **Partie / niveau** : Partie 6, niveau 3 (défi A), et parties 4 et 5 pour le journal ; règles non suivies
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « Aide moi avec le brouillon pour terminer la partie 6 et on choisis l'option A. 
+- **Réponse retenue (résumé)** : l'IA a écrit l'API JSON, rédigé la conclusion de la partie 4, l'expérience et la réponse de la partie 5 et la section du défi, puis vérifié les critères. Elle a aussi donné les réponses de l'auto-évaluation dans la discussion.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `composer install`, `php init.php`, tests et requêtes `curl` sur une copie neuve
+- **Apprentissage (une phrase, avec vos mots)** :
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -134,10 +151,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A, API JSON
+- **Démarche suivie** : code écrit par l'IA. Nouveau contrôleur `ApiController` qui réutilise les modèles `Equipement::tous()` et `Equipement::trouver()` ; deux routes `/api/...` ; réponses avec `Flight::json()` ; `notFound` répond en JSON quand l'adresse commence par `/api/`.
+- **Résultat** (captures dans `journal/seance-05/captures/`) : `GET /api/equipements` et `/api/equipements/2` répondent 200 en JSON ; `/api/equipements/999` et `/api/equipements/abc` répondent 404 avec un message JSON. Réponses copiées dans `captures/defi-A-api.txt`.
+- **Limites constatées** : lecture seule, sans authentification ni pagination ni recherche ; les accents sont écrits sous la forme `\u00e9` (JSON valide, moins lisible) ; une mauvaise méthode sur l'API donne le 405 en texte de Flight, pas en JSON.
 
 ---
 
@@ -192,14 +209,14 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Chargement des classes par Composer (PSR-4), plus de chargeur maison
-- [ ] Les six routes fonctionnent avec Flight
-- [ ] Aucun accès direct à `$_GET`, `$_POST`, `$_SERVER` dans les contrôleurs
-- [ ] Modèles de la séance 4 inchangés, tests réussis
-- [ ] Tableau de comparaison complété
-- [ ] Expérience de la partie 5 décrite dans le journal
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Chargement des classes par Composer (PSR-4), plus de chargeur maison
+- [x] Les six routes fonctionnent avec Flight
+- [x] Aucun accès direct à `$_GET`, `$_POST`, `$_SERVER` dans les contrôleurs
+- [x] Modèles de la séance 4 inchangés, tests réussis
+- [x] Tableau de comparaison complété
+- [x] Expérience de la partie 5 décrite dans le journal
 - [ ] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
 - [ ] Journal poussé dans `journal/seance-05/` du dépôt public, numéro ETU renseigné
 - [ ] Tag `seance-05` créé et poussé
