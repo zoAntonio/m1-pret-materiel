@@ -217,6 +217,6 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Modèles de la séance 4 inchangés, tests réussis
 - [x] Tableau de comparaison complété
 - [x] Expérience de la partie 5 décrite dans le journal
-- [ ] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
-- [ ] Journal poussé dans `journal/seance-05/` du dépôt public, numéro ETU renseigné
-- [ ] Tag `seance-05` créé et poussé
+- [x] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
+- [x] Journal poussé dans `journal/seance-05/` du dépôt public, numéro ETU renseigné
+- [x] Tag `seance-05` créé et poussé
