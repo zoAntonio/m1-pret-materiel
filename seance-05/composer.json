@@ -1,0 +1,17 @@
+{
+    "name": "etu/pret-materiel",
+    "authors": [
+        {
+            "name": "Zo Antonio",
+            "email": "zoheriniaina.antonio@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    }, 
+    "autoload":{
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
